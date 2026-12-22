@@ -1,7 +1,4 @@
-"use client";
-import { useEffect, useRef, useState } from "react";
 import { COLORES, SIMBOLOS, type Color, type Simbolo } from "@/datos/simbolos";
-import { sinMovimiento } from "./util";
 
 const GENTE = [["#c98055", "#2a1420", 1], ["#e0a070", "#5a2c1a", 0], ["#b56c45", "#111", 2], ["#d99263", "#3a1c12", 0], ["#c98055", "#1b1020", 1]] as const;
 const FRANJA: [Simbolo, Color][] = [["rombo", "rosa"], ["chakana", "amarillo"], ["rombo", "verde"], ["sol", "naranja"], ["rombo", "violeta"], ["chakana", "rosa"], ["rombo", "amarillo"], ["llama", "verde"], ["rombo", "naranja"], ["chakana", "violeta"], ["rombo", "rosa"], ["sol", "amarillo"], ["rombo", "verde"]];
@@ -18,11 +15,9 @@ function DibujoMicro() {
   return (
     <svg viewBox="0 0 780 345" aria-hidden="true">
       <g className="carroceria">
-        {/* parrilla del techo con bultos y aguayos */}
-        <rect x="120" y="18" width="92" height="46" rx="16" fill="#ff4d9a" /><path d="M120 34H212M120 48H212" stroke="#ffc61a" strokeWidth="6" /><path d="M150 18l16-14 16 14Z" fill="#ff4d9a" />
-        <rect x="220" y="28" width="66" height="36" rx="4" fill="#c98a4b" /><path d="M253 28V64M220 46H286" stroke="#8a5a2a" strokeWidth="4" />
-        <rect x="294" y="22" width="84" height="42" rx="18" fill="#b266ff" /><path d="M296 38H376M296 50H376" stroke="#3ddc4a" strokeWidth="6" />
-        <path d="M100 66V52H440V66" fill="none" stroke="#0b0b0d" strokeWidth="6" /><path d="M170 52V66M240 52V66M310 52V66M380 52V66" stroke="#0b0b0d" strokeWidth="5" />
+        {/* bulto y letrero del techo */}
+        <rect x="66" y="26" width="58" height="38" rx="14" fill="#ff4d9a" /><path d="M66 38H124M66 50H124" stroke="#ffc61a" strokeWidth="5" />
+        <path d="M150 48V66M480 48V66" stroke="#0b0b0d" strokeWidth="6" /><rect x="132" y="2" width="372" height="52" rx="6" fill="#0b0b0d" /><text x="318" y="42" textAnchor="middle" fill="#ffc61a" fontSize="38" fontWeight="700" textLength="340" lengthAdjust="spacingAndGlyphs">CAMINO A LA NUBE</text>
         {/* cuerpo */}
         <path d="M40 98a34 34 0 0 1 34-34H536q22 0 30 20L596 168H690q42 0 50 38l8 44v34H30V130Z" fill="#1f7ae0" />
         <path d="M40 98a34 34 0 0 1 34-34H536q22 0 30 20L584 134H36Z" fill="#fff" />
@@ -47,8 +42,6 @@ function DibujoMicro() {
         <rect x="488" y="168" width="70" height="104" rx="7" fill="#1766c4" /><rect x="498" y="178" width="50" height="44" rx="5" fill="#17233f" />
         {/* faja de aguayo */}
         {FRANJA.map(([s, c], i) => <g key={i} transform={`translate(${46 + i * 33} 180)`}><rect width="33" height="33" fill={COLORES[c]} /><path d={SIMBOLOS[s]} transform="translate(4.500 4.500) scale(.24)" fill="#0b0b0d" fillRule="evenodd" /></g>)}
-        {/* letrero */}
-        <rect x="440" y="38" width="146" height="34" rx="5" fill="#0b0b0d" /><text x="513" y="62" textAnchor="middle" fill="#ffc61a" fontSize="21" fontWeight="700">CEJA · NUBE</text>
         {/* trompa */}
         <path d="M628 186H706M624 200H716M622 214H722" stroke="#1766c4" strokeWidth="6" strokeLinecap="round" />
         <circle cx="728" cy="226" r="15" fill="#fff3b8" stroke="#dfe4f2" strokeWidth="6" /><rect x="700" y="262" width="66" height="16" rx="8" fill="#dfe4f2" /><rect x="14" y="262" width="60" height="16" rx="8" fill="#dfe4f2" />
@@ -61,37 +54,11 @@ function DibujoMicro() {
   );
 }
 
-/** Un micro paceño cruza la calle al llegar a la sección; se lo puede volver a llamar o hacer parar. */
+/** Franja con el micro cruzando sin parar. Al pasar el mouse por encima, frena. */
 export function Micro() {
-  const via = useRef<HTMLDivElement>(null), bus = useRef<HTMLButtonElement>(null), viaje = useRef<Animation | null>(null);
-  const [andando, setAndando] = useState(false), [parado, setParado] = useState(false);
-
-  const pasa = () => {
-    if (viaje.current?.playState === "running" || sinMovimiento()) return;
-    const b = bus.current!, v = via.current!, ancho = v.clientWidth, w = b.offsetWidth;
-    setAndando(true);
-    const a = b.animate([{ transform: `translateX(${-w - 40}px)` }, { transform: `translateX(${ancho + 60}px)` }], { duration: Math.max(2100, Math.min(3400, (ancho + w) * 1.65)), easing: "cubic-bezier(.3,.12,.72,.9)", fill: "both" });
-    viaje.current = a;
-    a.onfinish = () => setAndando(false);
-  };
-  const para = () => {
-    const a = viaje.current; if (a?.playState !== "running") return;
-    a.pause(); setParado(true);
-    setTimeout(() => { setParado(false); a.play(); }, 1300);
-  };
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) pasa(); }, { threshold: 0.6 });
-    io.observe(via.current!);
-    return () => { io.disconnect(); viaje.current?.cancel(); };
-  }, []);
-
   return (
-    <div className="calle" ref={via}>
-      <button type="button" ref={bus} tabIndex={-1} aria-hidden="true" className={`micro ${andando && !parado ? "andando" : ""}`} onPointerDown={para}>
-        <span className={`globo ${parado ? "visible" : ""}`}>¡Esquina, bajo!</span>
-        <DibujoMicro /><i className="humo" /><i className="humo dos" /><i className="humo tres" />
-      </button>
-      <button type="button" className="boton claro llamar" onClick={pasa}>Llamar al micro</button>
+    <div className="calle" aria-hidden="true">
+      <div className="micro"><span className="globo">¡Esquina, bajo!</span><DibujoMicro /><i className="humo" /><i className="humo dos" /></div>
     </div>
   );
 }

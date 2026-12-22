@@ -35,7 +35,7 @@ export function Tejido() {
     };
     const dibuja = () => {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.fillStyle = "#0b0b0d"; ctx.fillRect(0, 0, W, H);
-      const y0 = H - F * lado, x0 = (W - cols * lado) / 2;
+      const y0 = (H - F * lado) * 0.3, x0 = (W - cols * lado) / 2;
       for (let f = 0; f < F; f++) { const y = y0 + f * lado; if (y + lado < 0) continue;
         for (let c = 0; c < cols; c++) {
           const i = f * cols + c, aparece = Math.min(1, Math.max(0, entrada * 2.2 - (F - f) / F - Math.abs(c / cols - 0.5) * 0.7));
@@ -46,7 +46,7 @@ export function Tejido() {
         } }
     };
     const toca = (x: number, y: number, radio: number, fuerza: number) => {
-      const y0 = H - F * lado, x0 = (W - cols * lado) / 2, cx = (x - x0) / lado, cy = (y - y0) / lado;
+      const y0 = (H - F * lado) * 0.3, x0 = (W - cols * lado) / 2, cx = (x - x0) / lado, cy = (y - y0) / lado;
       for (let f = Math.max(0, Math.floor(cy - radio)); f <= Math.min(F - 1, cy + radio); f++) for (let c = Math.max(0, Math.floor(cx - radio)); c <= Math.min(cols - 1, cx + radio); c++) {
         const d = Math.hypot(c + 0.5 - cx, f + 0.5 - cy); if (d < radio) { const i = f * cols + c; energia[i] = Math.max(energia[i], Math.min(1, (1 - d / radio) * 1.7) * fuerza); }
       }

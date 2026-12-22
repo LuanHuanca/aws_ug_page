@@ -6,13 +6,13 @@ import { bucleVisible, sinMovimiento } from "./util";
 type Def = { x: number; y: number; mx: number; my: number; t: number; caras: [Simbolo, Color][] };
 // x/y: posición de reposo en escritorio (fracción de la portada); mx/my: en el celular; t: tamaño relativo.
 const CUBOS: Def[] = [
-  { x: 0.83, y: 0.3, mx: 0.8, my: 0.63, t: 1.25, caras: [["cabina", "naranja"], ["montana", "azul"], ["sol", "amarillo"]] },
-  { x: 0.68, y: 0.2, mx: 0.52, my: 0.7, t: 0.8, caras: [["chakana", "rosa"], ["nube", "blanco"], ["codigo", "verde"]] },
-  { x: 0.94, y: 0.55, mx: 0.9, my: 0.8, t: 0.85, caras: [["llama", "verde"], ["rombo", "naranja"], ["taza", "rosa"]] },
-  { x: 0.7, y: 0.52, mx: 0.2, my: 0.72, t: 1, caras: [["marraqueta", "amarillo"], ["zampona", "violeta"], ["cabina", "azul"]] },
-  { x: 0.82, y: 0.74, mx: 0.66, my: 0.88, t: 1.05, caras: [["nube", "azul"], ["llama", "amarillo"], ["chakana", "naranja"]] },
-  { x: 0.56, y: 0.76, mx: 0.38, my: 0.88, t: 0.7, caras: [["sombrero", "violeta"], ["sol", "rosa"], ["montana", "verde"]] },
-  { x: 0.95, y: 0.17, mx: 0.1, my: 0.9, t: 0.6, caras: [["codigo", "blanco"], ["taza", "naranja"], ["rombo", "violeta"]] },
+  { x: 0.83, y: 0.3, mx: 0.82, my: 0.8, t: 1.25, caras: [["cabina", "naranja"], ["montana", "azul"], ["sol", "amarillo"]] },
+  { x: 0.68, y: 0.2, mx: 0.5, my: 0.79, t: 0.8, caras: [["chakana", "rosa"], ["nube", "blanco"], ["codigo", "verde"]] },
+  { x: 0.94, y: 0.55, mx: 0.9, my: 0.94, t: 0.85, caras: [["llama", "verde"], ["rombo", "naranja"], ["taza", "rosa"]] },
+  { x: 0.7, y: 0.52, mx: 0.2, my: 0.81, t: 1, caras: [["marraqueta", "amarillo"], ["zampona", "violeta"], ["cabina", "azul"]] },
+  { x: 0.82, y: 0.74, mx: 0.66, my: 0.92, t: 1.05, caras: [["nube", "azul"], ["llama", "amarillo"], ["chakana", "naranja"]] },
+  { x: 0.56, y: 0.76, mx: 0.38, my: 0.93, t: 0.7, caras: [["sombrero", "violeta"], ["sol", "rosa"], ["montana", "verde"]] },
+  { x: 0.95, y: 0.17, mx: 0.09, my: 0.93, t: 0.6, caras: [["codigo", "blanco"], ["taza", "naranja"], ["rombo", "violeta"]] },
 ];
 const LADOS = ["frente", "derecha", "arriba", "atras", "izquierda", "abajo"];
 
@@ -30,7 +30,7 @@ export function Cubos() {
     const casaX = (c: (typeof cs)[number]) => (movil ? c.d.mx : c.d.x) * W, casaY = (c: (typeof cs)[number]) => (movil ? c.d.my : c.d.y) * H;
     const mide = (primera = false) => {
       W = caja.clientWidth; H = caja.clientHeight; movil = W < 800;
-      const base = movil ? 50 : Math.min(116, Math.max(72, W * 0.068));
+      const base = movil ? 38 : Math.min(84, Math.max(58, W * 0.052));
       for (const c of cs) { const t = base * c.d.t; c.r = t * 0.75; c.el.style.setProperty("--t", `${t}px`); if (primera || quieto) { c.x = casaX(c); c.y = quieto ? casaY(c) : casaY(c) - H * 0.5; } pinta(c); }
     };
     mide(true);

@@ -14,8 +14,9 @@ NEXT_PUBLIC_SITE_URL=https://tu-dominio npm run build      # genera /out
 
 ## Qué editar
 
-- `datos/contenido.ts`: próximos eventos, enlaces, temas, formas de participar y preguntas. Un evento deja de mostrarse como próximo cuando pasa su hora de fin.
-- `datos/encuentros.json`: historial. Con `"afiche": true` y `public/img/encuentros/<id>.webp` (880 × 495) el evento aparece en la galería.
+- `datos/contenido.ts`: enlaces, temas, formas de participar y preguntas.
+- `datos/recorrido.ts`: cabinas y paradas del teleférico. Cada cabina usa `public/img/encuentros/<id>.webp` (480 × 270).
+- `datos/encuentros.json`: lista completa de encuentros.
 - `datos/simbolos.ts`: colores e iconos propios.
 - `app/globals.css`: estilos.
 

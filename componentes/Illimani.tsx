@@ -8,7 +8,7 @@ export function Illimani() {
   useEffect(() => {
     const el = ref.current!, zona = el.parentElement!;
     let id = 0;
-    const mide = () => { id = 0; const r = zona.getBoundingClientRect(); el.style.setProperty("--p", Math.min(1, Math.max(0, -r.top / (r.height - innerHeight * 0.75))).toFixed(4)); };
+    const mide = () => { id = 0; const r = zona.getBoundingClientRect(); el.style.setProperty("--p", Math.min(1, Math.max(0, -r.top / (r.height * 0.85))).toFixed(4)); };
     const pide = () => { id ||= requestAnimationFrame(mide); };
     mide();
     addEventListener("scroll", pide, { passive: true });
@@ -18,7 +18,7 @@ export function Illimani() {
   const n = datos.capas.length;
   return (
     <div className="illimani" ref={ref} aria-hidden="true">
-      <svg viewBox={`0 0 ${datos.ancho} ${datos.alto}`} preserveAspectRatio="xMidYMax slice">
+      <svg viewBox={`0 0 ${datos.ancho} ${datos.alto}`} preserveAspectRatio="xMidYMax meet">
         {datos.capas.map((d, i) => <path key={i} d={d} pathLength={1} style={{ "--i": (i / n).toFixed(3) } as React.CSSProperties} />)}
         <path className="cresta" d={datos.cresta} pathLength={1} style={{ "--i": 1 } as React.CSSProperties} />
       </svg>

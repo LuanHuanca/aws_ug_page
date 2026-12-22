@@ -1,16 +1,13 @@
 import { Bloque } from "@/componentes/Bloque";
 import { Cubos } from "@/componentes/Cubos";
-import { Galeria } from "@/componentes/Galeria";
 import { Illimani } from "@/componentes/Illimani";
 import { Micro } from "@/componentes/Micro";
-import { Parada } from "@/componentes/Parada";
 import { Tejido } from "@/componentes/Tejido";
-import { Teleferico } from "@/componentes/Teleferico";
-import ENCUENTROS from "@/datos/encuentros.json";
 import { SIMBOLOS } from "@/datos/simbolos";
-import { COMUNIDAD, MEETUP, PARTICIPAR, PREGUNTAS, WHATSAPP, YOUTUBE } from "@/datos/contenido";
+import { Vibora } from "@/componentes/Vibora";
+import { COMUNIDAD, MEETUP, PARTICIPAR, PREGUNTAS, TEMAS, WHATSAPP, YOUTUBE } from "@/datos/contenido";
 
-const MENU = [["#eventos", "Eventos"], ["#temas", "Temas"], ["#participa", "Participa"], ["#preguntas", "Preguntas"]];
+const MENU = [["#temas", "Temas"], ["#eventos", "Recorrido"], ["#participa", "Participa"], ["#preguntas", "Preguntas"]];
 const Logo = () => (
   <a className="logo" href="#inicio">
     <Bloque simbolo="montana" color="naranja" />
@@ -18,9 +15,6 @@ const Logo = () => (
     <span>User Group<br />La Paz</span>
   </a>
 );
-const DIA = new Intl.DateTimeFormat("es-BO", { day: "numeric", month: "long", timeZone: "UTC" });
-const enlace = (id: string) => `${MEETUP}events/${id}/`;
-const ANIOS = [...new Set(ENCUENTROS.map((e) => e.fecha.slice(0, 4)))];
 
 export default function Inicio() {
   const datos = { "@context": "https://schema.org", "@type": "Organization", name: "AWS User Group La Paz", sameAs: [MEETUP, YOUTUBE], foundingDate: "2023-07-18", address: { "@type": "PostalAddress", addressLocality: "La Paz", addressCountry: "BO" } };
@@ -33,46 +27,27 @@ export default function Inicio() {
         <a className="boton" href={MEETUP}>Únete</a>
       </header>
       <main id="contenido">
-        <div className="noche" id="inicio">
+        <section className="portada" id="inicio">
           <Illimani />
-          <section className="portada">
-            <Cubos />
-            <div className="portada-texto">
-              <h1>Aquí la nube queda más cerca.</h1>
-              <p className="grande">Somos la comunidad de AWS en La Paz, Bolivia. Nos juntamos a aprender, mostrar lo que hacemos y tomar café con marraqueta.</p>
-              <div className="acciones"><a className="boton claro" href={MEETUP}>Únete en Meetup</a><a className="boton hueco" href={WHATSAPP}>Únete al WhatsApp</a></div>
-            </div>
-          </section>
-          <section className="somos ancho">
-            <p>Desde {COMUNIDAD.desde} ya somos <mark>{COMUNIDAD.miembros} personas</mark>: quienes escriben código, quienes cuidan servidores, quienes estudian y quienes recién abren su primera cuenta.</p>
-          </section>
-        </div>
-
-        <section className="eventos" id="eventos"><div className="ancho"><Parada /></div><Micro /></section>
-
-        <Teleferico />
-
-        <section className="recorrido" id="recorrido">
-          <div className="ancho recorrido-titulo">
-            <h2>{ENCUENTROS.length} encuentros y contando</h2>
-            <p className="grande">Cafés, talleres, bootcamps y charlas en línea. Desliza para ver algunos.</p>
-          </div>
-          <Galeria>
-            {ENCUENTROS.filter((e) => e.afiche).map((e) => (
-              <li key={e.id}><a href={enlace(e.id)} draggable={false}>
-                <img src={`/img/encuentros/${e.id}.webp`} alt="" width={880} height={495} loading="lazy" decoding="async" draggable={false} />
-                <h3>{e.titulo}</h3><p>{DIA.format(new Date(e.fecha))} de {e.fecha.slice(0, 4)}. {e.lugar}</p>
-              </a></li>
-            ))}
-          </Galeria>
-          <div className="ancho historial">
-            {ANIOS.map((a) => { const lista = ENCUENTROS.filter((e) => e.fecha.startsWith(a)); return (
-              <details key={a}><summary>{a}<span>{lista.length} encuentros</span></summary>
-                <ol>{lista.map((e) => <li key={e.id}><time dateTime={e.fecha}>{DIA.format(new Date(e.fecha))}</time><a href={enlace(e.id)}>{e.titulo}</a><span>{e.lugar}</span></li>)}</ol>
-              </details>
-            ); })}
+          <Cubos />
+          <div className="portada-texto">
+            <h1>Aquí la nube queda más cerca.</h1>
+            <p className="grande">Somos la comunidad de AWS en La Paz, Bolivia. Nos juntamos a aprender, mostrar lo que hacemos y tomar café con marraqueta.</p>
+            <div className="acciones"><a className="boton claro" href={MEETUP}>Únete en Meetup</a><a className="boton hueco" href={WHATSAPP}>Únete al WhatsApp</a></div>
           </div>
         </section>
+        <Micro />
+
+        <section className="encuentros ancho" id="temas">
+          <div>
+            <h2>Charlas, talleres y café</h2>
+            <p className="grande">Ya somos {COMUNIDAD.miembros} personas: gente que programa, que cuida servidores, que estudia o que recién abre su primera cuenta. Nos vemos en cafés, oficinas y universidades de La Paz, y también en línea.</p>
+            <a className="boton" href={`${MEETUP}events/`}>Ver próximas fechas</a>
+          </div>
+          <ul>{TEMAS.map((t) => <li key={t.tema}><Bloque simbolo={t.simbolo} color={t.color} />{t.tema}</li>)}</ul>
+        </section>
+
+        <Vibora />
 
         <section className="participa" id="participa">
           <h2>Esto lo construimos entre todos</h2>
@@ -86,7 +61,11 @@ export default function Inicio() {
         </section>
 
         <section className="cierre"><Tejido />
-          <div className="cierre-texto"><Bloque simbolo="montana" color="naranja" /><div><h2>Falta tu bloque.</h2><div className="acciones"><a className="boton" href={MEETUP}>Únete en Meetup</a><a className="boton naranja" href={WHATSAPP}>Únete al WhatsApp</a></div></div></div>
+          <div className="cierre-texto">
+            <h2>Te guardamos un lugar</h2>
+            <p>Únete al grupo y entérate del próximo encuentro.</p>
+            <div className="acciones"><a className="boton" href={MEETUP}>Únete en Meetup</a><a className="boton naranja" href={WHATSAPP}>Únete al WhatsApp</a></div>
+          </div>
         </section>
       </main>
       <footer className="pie">
