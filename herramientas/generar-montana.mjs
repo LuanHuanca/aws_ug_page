@@ -1,5 +1,5 @@
 // Dibuja el Illimani a partir de elevación real (Terrain Tiles, Registry of Open Data on AWS).
-// Produce: datos/illimani-lineas.json, datos/illimani-tejido.json y herramientas/.cache/relieve.png
+// Produce: public/img/illimani-*, datos/illimani-tejido.json y herramientas/.cache/relieve.png
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import sharp from "sharp";
 
@@ -59,38 +59,7 @@ function vista(ancho, alto, base) {
   return { ancho, alto, prof, luz, cota, pend };
 }
 
-// ---- 1. Líneas: perfiles sucesivos con ocultación
-{
-  const A = 1600, ALTO = 500, base = 492, esc = A / CAMPO, paso = 2;
-  const max = new Float32Array(A / paso + 1).fill(1e9);
-  const simplifica = (p, e) => {
-    if (p.length < 3) return p;
-    let m = 0, k = 0; const [a, b] = [p[0], p.at(-1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    for (let i = 1; i < p.length - 1; i++) { const d = Math.abs((b[0] - a[0]) * (a[1] - p[i][1]) - (a[0] - p[i][0]) * (b[1] - a[1])) / L; if (d > m) { m = d; k = i; } }
-    return m > e ? [...simplifica(p.slice(0, k + 1), e).slice(0, -1), ...simplifica(p.slice(k), e)] : [a, b];
-  };
-  const aRuta = (p) => "M" + p.map(([x, y]) => `${x} ${y.toFixed(1)}`).join("L");
-  const capas = [];
-  let d0 = 24000;
-  for (let d = 16000; d < 42000; d += 60) {
-    const guarda = d - d0 >= 190; if (guarda) d0 = d;
-    let tramo = [], rutas = [];
-    const cierra = () => { if (tramo.length > 7) rutas.push(aRuta(simplifica(tramo, 0.55))); tramo = []; };
-    for (let i = 0; i < max.length; i++) {
-      const a = rumbo + ((i * paso) / A - 0.5) * CAMPO;
-      const h = altura(cam.x + (Math.cos(a) * d) / MPP, cam.y + (Math.sin(a) * d) / MPP);
-      const y = base - (((h - cam.h) * EXAG) / d) * esc;
-      if (h > 0 && y < max[i]) { max[i] = y; if (guarda && y < ALTO) tramo.push([i * paso, y]); else cierra(); } else cierra();
-    }
-    cierra();
-    if (rutas.length) capas.push(rutas.join(""));
-  }
-  const cresta = aRuta(simplifica([...max].map((y, i) => [i * paso, y]), 0.4));
-  writeFileSync("datos/illimani-lineas.json", JSON.stringify({ ancho: A, alto: ALTO, capas, cresta }));
-  console.log("líneas:", capas.length, "capas,", (JSON.stringify(capas).length / 1024).toFixed(0), "KB; cima y =", Math.min(...max).toFixed(0));
-}
-
-// ---- 2. Relieve al atardecer: nieve rosada y roca violeta
+// ---- 1. Relieve al atardecer: nieve rosada y roca violeta
 {
   const A = 2400, ALTO = 1000, v = vista(A * 2, ALTO * 2, 1560), px = Buffer.alloc(v.ancho * v.alto * 4);
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
@@ -111,9 +80,16 @@ function vista(ancho, alto, base) {
     px[p * 4 + 3] = 255;
   }
   await sharp(px, { raw: { width: v.ancho, height: v.alto, channels: 4 } }).resize(A, ALTO).png().toFile("herramientas/.cache/relieve.png");
+  // Portada: solo la montaña, con los lados y la base desvanecidos sobre el fondo negro
+  const AH = 640, velo = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${A}" height="${AH}"><defs><linearGradient id="h"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".05" stop-color="#fff" stop-opacity=".04"/><stop offset=".12" stop-color="#fff" stop-opacity=".35"/><stop offset=".22" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="v" x2="0" y2="1"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="m"><rect width="100%" height="100%" fill="url(#v)"/></mask></defs><rect width="100%" height="100%" fill="url(#h)" mask="url(#m)"/></svg>`);
+  const portada = await sharp("herramientas/.cache/relieve.png").extract({ left: 0, top: 60, width: A, height: AH }).composite([{ input: velo, blend: "dest-in" }]).png().toBuffer();
+  for (const w of [800, 1600]) {
+    await sharp(portada).resize(w).avif({ quality: 55 }).toFile(`public/img/illimani-${w}.avif`);
+    await sharp(portada).resize(w).webp({ quality: 80 }).toFile(`public/img/illimani-${w}.webp`);
+  }
 }
 
-// ---- 3. Cuadrícula para el tejido: 0 cielo, 1-4 nieve, 5-8 roca
+// ---- 2. Cuadrícula para el tejido: 0 cielo, 1-4 nieve, 5-8 roca
 {
   const C = 128, F = 52, K = 6, v = vista(C * K, F * K, F * K * 0.98), filas = [];
   for (let f = 0; f < F; f++) { let s = "";
