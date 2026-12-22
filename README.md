@@ -14,20 +14,21 @@ NEXT_PUBLIC_SITE_URL=https://tu-dominio npm run build      # genera /out
 
 ## Qué editar
 
-- `datos/contenido.ts`: eventos, temas, formas de participar y preguntas. Un evento deja de mostrarse como próximo cuando pasa su hora de fin.
+- `datos/contenido.ts`: próximos eventos, enlaces, temas, formas de participar y preguntas. Un evento deja de mostrarse como próximo cuando pasa su hora de fin.
+- `datos/encuentros.json`: historial. Con `"afiche": true` y `public/img/encuentros/<id>.webp` (880 × 495) el evento aparece en la galería.
 - `datos/simbolos.ts`: colores e iconos propios.
 - `app/globals.css`: estilos.
 
 ## Imágenes
 
-Todas son originales y se regeneran con `npm run imagenes`:
+Los afiches de encuentros vienen del Meetup del grupo. Las ilustraciones son originales y se regeneran con `npm run imagenes`:
 
 - `herramientas/generar-montana.mjs` descarga la elevación real del Illimani (Terrain Tiles, Registry of Open Data on AWS) y produce las líneas de la portada, el relieve y la cuadrícula del cierre.
 - `herramientas/generar-ciudad.mjs` dibuja las laderas de La Paz sobre ese relieve.
 
 ## Marca
 
-Los bloques se inspiran en la identidad de AWS de diciembre de 2026, pero los símbolos son propios y no se usa el logo de AWS. Antes de publicar, conviene validar nombre, colores y dominio con el programa AWS User Groups: las [normas de marca](https://aws.amazon.com/trademark-guidelines) restringen imitar el aspecto de los sitios de AWS y usar "AWS" en nombres y dominios.
+Los bloques se inspiran en la identidad de AWS de diciembre de 2026, con símbolos propios. `public/img/aws.svg` es el logo oficial tomado de aws.amazon.com, sin alterar. Antes de publicar, conviene validar logo, nombre, colores y dominio con el programa AWS User Groups: las [normas de marca](https://aws.amazon.com/trademark-guidelines) restringen imitar el aspecto de los sitios de AWS y usar "AWS" en nombres y dominios.
 
 ## Dependencias
 

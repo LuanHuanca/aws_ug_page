@@ -81,7 +81,7 @@ export function Teleferico() {
           <div className="boleto-cinta">{l.linea}</div>
           <div className="boleto-cuerpo" key={l.id}>
             <h3>{l.tema}</h3><p>{l.texto}</p>
-            <p className="boleto-charla">{l.charla ? <>Ya pasó por aquí: <strong>{l.charla.titulo}</strong>, con {l.charla.persona}.</> : <>Esta línea busca conductor. <strong>¿Te animas a dar la charla?</strong></>}</p>
+            <p className="boleto-charla">{l.charla ? <>Ya pasó por aquí: <strong>{l.charla.titulo}</strong>{l.charla.persona && `, con ${l.charla.persona}`}.</> : <>Esta línea busca conductor. <strong>¿Te animas a dar la charla?</strong></>}</p>
           </div>
         </div>
       </div>

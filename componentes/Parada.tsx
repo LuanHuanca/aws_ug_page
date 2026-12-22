@@ -1,6 +1,6 @@
 "use client";
 import { useSyncExternalStore } from "react";
-import { EVENTOS, MEETUP } from "@/datos/contenido";
+import { EVENTOS, MEETUP, WHATSAPP } from "@/datos/contenido";
 import { Bloque } from "./Bloque";
 
 const nada = () => () => {};
@@ -10,7 +10,7 @@ export function Parada() {
   const ev = [...EVENTOS].reverse().find((e) => Date.parse(e.fin) > hora * 60000 && (hora || e === EVENTOS[0]));
   if (!ev) return (
     <div className="parada"><Bloque simbolo="taza" color="rosa" />
-      <div><h2>La próxima parada se anuncia en Meetup</h2><p className="grande">Únete al grupo y te llega el aviso apenas haya fecha, lugar y charlas.</p><a className="boton" href={MEETUP}>Ver el grupo en Meetup</a></div>
+      <div><h2>La próxima parada se anuncia en Meetup</h2><p className="grande">Únete al grupo y te llega el aviso apenas haya fecha, lugar y charlas.</p><div className="acciones"><a className="boton" href={MEETUP}>Ver el grupo en Meetup</a><a className="boton claro" href={WHATSAPP}>Únete al WhatsApp</a></div></div>
     </div>
   );
   return (
