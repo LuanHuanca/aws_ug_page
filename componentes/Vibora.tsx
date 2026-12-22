@@ -11,22 +11,23 @@ const onda = (x1: number, x2: number, y: number, x0: number, largo: number, alto
   return Array.from({ length: n + 1 }, (_, i) => { const x = x1 + ((x2 - x1) * i) / n; return `${x.toFixed(1)} ${(y + alto * Math.cos((2 * Math.PI * (x - x0)) / largo)).toFixed(1)}`; }).join("L");
 };
 
-// Escritorio: tres filas de tres cabinas. Las curvas empiezan donde la onda es horizontal.
-const ANCHO = 1240, ALTO = 800, L = 300, A = 24, Y = [40, 306, 572];
-const CABLE = `M${onda(-880, 1070, Y[0], 170, L, A)}C1205 ${Y[0] + A} 1205 ${Y[1] - A} 1070 ${Y[1] - A}L${onda(1070, 170, Y[1], 320, L, A)}C35 ${Y[1] - A} 35 ${Y[2] - A} 170 ${Y[2] - A}L${onda(170, 1070, Y[2], 320, L, A)}L1140 ${Y[2] - 10}`;
-const GRANDE: P[] = [[170, Y[0] + A], [470, Y[0] + A], [770, Y[0] + A], [1138, 104], [920, Y[1] + A], [620, Y[1] + A], [320, Y[1] + A], [102, 368], [320, Y[2] + A], [620, Y[2] + A], [920, Y[2] + A], [1138, Y[2] - 22]];
-
-// Celular: seis filas de dos.
-const ANCHO_M = 360, PASO = 212, AM = 9, ALTO_M = 6 * PASO + 4;
-const fila = (f: number) => f * PASO + 16;
-const CHICO: P[] = RECORRIDO.map((p, i) => { const f = i >> 1, izq = (i % 2 === 0) === (f % 2 === 0); return [izq ? 94 : 266, fila(f) + AM + (p.tipo === "parada" ? 10 : 0)]; });
-const CABLE_M = "M" + Array.from({ length: 6 }, (_, f) => {
-  const d = f % 2 === 0, [a, b] = d ? [94, 266] : [266, 94], fuera = d ? 368 : -8;
-  return `${onda(f ? a : -78, b, fila(f), 94, 172, AM)}${f < 5 ? `C${fuera} ${fila(f) + AM} ${fuera} ${fila(f + 1) + AM} ${b} ${fila(f + 1) + AM}L` : ""}`;
-}).join("");
+/** Reparte las 12 partes en filas que van y vuelven, y traza un solo cable continuo por todas. */
+function trazar({ ancho, col, x0, paso, alto, onda: a, giro }: { ancho: number; col: number; x0: number; paso: number; alto: number; onda: number; giro: number }) {
+  const filas = RECORRIDO.length / col, y = (f: number) => 26 + f * alto, xf = x0 + paso * (col - 1);
+  const pos: P[] = RECORRIDO.map((_, i) => { const f = Math.floor(i / col), c = i % col; return [f % 2 ? xf - c * paso : x0 + c * paso, y(f) + a]; });
+  let d = "M";
+  for (let f = 0; f < filas; f++) {
+    const [a1, b1] = f % 2 ? [xf, x0] : [x0, xf], s = f % 2 ? -1 : 1, ultima = f === filas - 1;
+    d += onda(f ? a1 : a1 - paso * 8, ultima ? b1 + s * paso * 8 : b1, y(f), x0, paso, a);
+    if (!ultima) d += `C${b1 + s * giro} ${y(f) + a} ${b1 + s * giro} ${y(f + 1) + a} ${b1} ${y(f + 1) + a}L`;
+  }
+  return { d, pos, ancho, alto: filas * alto };
+}
+const GRANDE = trazar({ ancho: 1240, col: 6, x0: 104, paso: 198, alto: 262, onda: 15, giro: 176 });
+const CHICO = trazar({ ancho: 360, col: 3, x0: 62, paso: 118, alto: 188, onda: 8, giro: 82 });
 
 const Cable = ({ d, w, h, clase }: { d: string; w: number; h: number; clase: string }) => (
-  <svg className={`cable ${clase}`} viewBox={`0 0 ${w} ${h}`} aria-hidden="true"><path d={d} className="retorno" transform="translate(0 -8)" /><path d={d} /></svg>
+  <svg className={`cable ${clase}`} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true"><path d={d} className="retorno" transform="translate(0 -8)" /><path d={d} /></svg>
 );
 
 export function Vibora() {
@@ -37,13 +38,14 @@ export function Vibora() {
         <a className="boton claro" href="/encuentros/">Ver los {ENCUENTROS.length} encuentros</a>
       </div>
       <div className="linea-tele">
-        <Cable d={CABLE} w={ANCHO} h={ALTO} clase="de-grande" />
-        <Cable d={CABLE_M} w={ANCHO_M} h={ALTO_M} clase="de-chico" />
+        <Cable d={GRANDE.d} w={GRANDE.ancho} h={GRANDE.alto} clase="de-grande" />
+        <Cable d={CHICO.d} w={CHICO.ancho} h={CHICO.alto} clase="de-chico" />
         <ol>
           {RECORRIDO.map((p, i) => {
-            const pos = { "--x": `${(GRANDE[i][0] / ANCHO) * 100}%`, "--y": `${(GRANDE[i][1] / ALTO) * 100}%`, "--mx": `${(CHICO[i][0] / ANCHO_M) * 100}%`, "--my": `${(CHICO[i][1] / ALTO_M) * 100}%` } as React.CSSProperties;
+            const [x, y] = GRANDE.pos[i], [mx, my] = CHICO.pos[i];
+            const pos = { "--x": `${(x / GRANDE.ancho) * 100}%`, "--y": `${(y / GRANDE.alto) * 100}%`, "--mx": `${(mx / CHICO.ancho) * 100}%`, "--my": `${(my / CHICO.alto) * 100}%` } as React.CSSProperties;
             return p.tipo === "cabina" ? (
-              <li key={p.id} style={pos}><a href={`${MEETUP}events/${p.id}/`}><Cabina n={i} tono={p.tono} /><strong>{p.titulo}</strong><small>{p.cuando}</small></a></li>
+              <li key={p.id} style={pos}><a href={`${MEETUP}events/${p.id}/`}><Cabina n={i} tono={p.tono} foto={p.foto} /><strong>{p.titulo}</strong><small>{p.cuando}</small></a></li>
             ) : (
               <li key={p.sigla} style={pos} className="estacion"><a href={p.url}><Estacion sigla={p.sigla} /><span className="cartel"><img src={p.logo} alt="" width={48} height={48} loading="lazy" /><span><strong>Parada {p.sigla}</strong><small>Student Builder Group</small></span></span></a></li>
             );

@@ -9,18 +9,16 @@ const Logo = () => (
     <span>User Group<br />La Paz</span>
   </a>
 );
-const Enlaces = () => <>{MENU.map(([h, t]) => <a key={h} href={h}>{t}</a>)}</>;
 
 export const Cabecera = () => (
   <>
     <a className="saltar" href="#contenido">Saltar al contenido</a>
-    <header className="cabecera"><Logo /><nav aria-label="Principal"><Enlaces /></nav><a className="boton" href={MEETUP}>Únete</a></header>
+    <header className="cabecera"><Logo /><nav aria-label="Principal">{MENU.map(([h, t]) => <a key={h} href={h}>{t}</a>)}</nav><a className="boton" href={MEETUP}>Únete</a></header>
   </>
 );
 export const Pie = () => (
   <footer className="pie">
-    <Logo />
-    <nav aria-label="Enlaces"><Enlaces /><a href={MEETUP}>Meetup</a><a href={WHATSAPP}>WhatsApp</a><a href={YOUTUBE}>YouTube</a><a href="https://www.meetup.com/aws-girls-bolivia/">AWS Girls Bolivia</a><a href="https://day.awscommunity.org.bo/">AWS Community Day Bolivia</a></nav>
-    <p>Comunidad organizada por voluntarios; este sitio no pertenece a Amazon ni lo representa. AWS y Amazon Web Services son marcas de Amazon.com, Inc. o sus afiliadas. El Illimani de esta página está trazado con datos de elevación de <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>.</p>
+    <p>Con mucho cariño de Luan <svg viewBox="0 0 24 22" role="img" aria-label="corazón"><path d="M12 22L2 12A6.3 6.3 0 0 1 12 3.5 6.3 6.3 0 0 1 22 12Z" /></svg></p>
+    <nav aria-label="Enlaces"><a href="/encuentros/">Encuentros</a><a href={MEETUP}>Meetup</a><a href={WHATSAPP}>WhatsApp</a><a href={YOUTUBE}>YouTube</a></nav>
   </footer>
 );

@@ -26,7 +26,7 @@ export function Temas() {
       </div>
       <div className="boleto" role="tabpanel" id="linea-panel" aria-labelledby={`linea-${l.id}`}>
         <svg className="boleto-cable" viewBox="0 0 700 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 24C60 24 90 38 150 38S270 10 350 10S470 38 550 38S650 24 700 24" /></svg>
-        <div className="boleto-cabina" key={l.id}><Cabina n={sel} tono="#1b1430" /></div>
+        <div className="boleto-cabina" key={l.id}><Cabina n={sel} tono="#4a3a78" simbolo={l.simbolo} /></div>
         <div className="boleto-texto" key={`${l.id}-t`}>
           <p className="boleto-linea">{l.linea}</p>
           <h3>{l.tema}</h3>
