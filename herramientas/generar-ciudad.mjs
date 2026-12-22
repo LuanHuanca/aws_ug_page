@@ -63,23 +63,15 @@ for (const a of [2400, 1200]) {
   console.log(a, "avif", (x.size / 1024) | 0, "KB · webp", (w.size / 1024) | 0, "KB");
 }
 
-// Portada: el Illimani más alto y en blanco y negro, con las casas debajo; solo las ventanas encendidas conservan su color.
+// Portada: el Illimani más alto, con las casas debajo y el lado izquierdo desvanecido para el texto.
 {
-  const PH = 1240, suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const gris = async (entrada, tono, luces) => {
-    const { data: d, info } = await sharp(entrada).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
-    for (let p = 0; p < d.length; p += 4) {
-      const [r, g, b] = [d[p], d[p + 1], d[p + 2]], v = tono(0.3 * r + 0.59 * g + 0.11 * b), w = luces ? suave(120, 185, r - b) * suave(185, 225, r) : 0;
-      d[p] = v + (r - v) * w; d[p + 1] = v + (g - v) * w; d[p + 2] = v + (b - v) * w;
-    }
-    return sharp(d, { raw: { width: info.width, height: info.height, channels: 4 } }).png().toBuffer();
-  };
+  const PH = 1240;
   const monte = await sharp(relieve).resize(W, 1320, { fit: "fill" }).extract({ left: 0, top: 60, width: W, height: PH }).toBuffer();
   const barrio = await sharp(casas).extract({ left: 0, top: 0, width: W, height: PH - 120 }).toBuffer();
   const velo = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${PH}"><defs><linearGradient id="h"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff" stop-opacity=".06"/><stop offset=".19" stop-color="#fff" stop-opacity=".45"/><stop offset=".32" stop-color="#fff"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#h)"/></svg>`);
   const capas = [
-    { input: await gris(monte, (v) => 255 * suave(30, 250, v) ** 0.95), top: 0, left: 0 },
-    { input: await gris(barrio, (v) => 14 + v * 0.95, true), top: 120, left: 0 },
+    { input: monte, top: 0, left: 0 },
+    { input: barrio, top: 120, left: 0 },
   ];
   const junto = await sharp({ create: { width: W, height: PH, channels: 4, background: "#0000" } }).composite(capas).png().toBuffer();
   const portada = await sharp(junto).composite([{ input: velo, blend: "dest-in" }]).png().toBuffer();
