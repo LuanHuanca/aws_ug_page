@@ -1,0 +1,6 @@
+{
+  "nombre": "Landing AWS La Paz",
+  "servicios": ["landing.service"],
+  "puerto": 10000,
+  "salud": "http://127.0.0.1:5003/"
+}

@@ -1,0 +1,29 @@
+[Unit]
+Description=Landing del AWS User Group La Paz
+After=network.target
+
+[Service]
+DynamicUser=yes
+ExecStart=/usr/bin/python3 -I /opt/landing/servidor.py /opt/landing/web 5003
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+# Es un sitio público: solo habla con tailscaled, dentro del servidor
+IPAddressDeny=any
+IPAddressAllow=localhost
+MemoryMax=256M
+TasksMax=128
+CPUWeight=50
+
+[Install]
+WantedBy=multi-user.target

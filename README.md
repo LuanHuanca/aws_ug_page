@@ -26,6 +26,16 @@ Los afiches de encuentros vienen del Meetup del grupo. Las ilustraciones son ori
 - `herramientas/generar-montana.mjs` descarga la elevación real del Illimani (Terrain Tiles, Registry of Open Data on AWS) y produce las líneas de la portada, el relieve y la cuadrícula del cierre.
 - `herramientas/generar-ciudad.mjs` dibuja las laderas de La Paz sobre ese relieve.
 
+## Publicación en el servidor del laboratorio
+
+```bash
+bash despliegue/construir.sh                 # compila con la dirección pública
+sudo bash despliegue/instalar.sh             # instala, abre el puerto 10000 y registra en Telegram
+sudo bash despliegue/instalar.sh cerrar      # la quita de internet
+```
+
+Después se maneja desde el bot con `/encender_landing` y `/apagar_landing`. Solo está en línea mientras el servidor está encendido, y las visitas no evitan el autoapagado. `servidor.py` envía `noindex` porque la dirección es provisional.
+
 ## Marca
 
 Los bloques se inspiran en la identidad de AWS de diciembre de 2026, con símbolos propios. `public/img/aws.svg` es el logo oficial tomado de aws.amazon.com, sin alterar. Antes de publicar, conviene validar logo, nombre, colores y dominio con el programa AWS User Groups: las [normas de marca](https://aws.amazon.com/trademark-guidelines) restringen imitar el aspecto de los sitios de AWS y usar "AWS" en nombres y dominios.
