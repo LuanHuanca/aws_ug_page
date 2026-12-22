@@ -1,5 +1,5 @@
 // Dibuja el Illimani a partir de elevación real (Terrain Tiles, Registry of Open Data on AWS).
-// Produce: public/img/illimani-*, datos/illimani-tejido.json y herramientas/.cache/relieve.png
+// Produce: datos/illimani-tejido.json y herramientas/.cache/relieve.png
 import { existsSync, mkdirSync, writeFileSync, readFileSync } from "node:fs";
 import sharp from "sharp";
 
@@ -80,13 +80,6 @@ function vista(ancho, alto, base) {
     px[p * 4 + 3] = 255;
   }
   await sharp(px, { raw: { width: v.ancho, height: v.alto, channels: 4 } }).resize(A, ALTO).png().toFile("herramientas/.cache/relieve.png");
-  // Portada: solo la montaña, con los lados y la base desvanecidos sobre el fondo negro
-  const AH = 640, velo = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${A}" height="${AH}"><defs><linearGradient id="h"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".05" stop-color="#fff" stop-opacity=".04"/><stop offset=".12" stop-color="#fff" stop-opacity=".35"/><stop offset=".22" stop-color="#fff"/><stop offset=".84" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="v" x2="0" y2="1"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><mask id="m"><rect width="100%" height="100%" fill="url(#v)"/></mask></defs><rect width="100%" height="100%" fill="url(#h)" mask="url(#m)"/></svg>`);
-  const portada = await sharp("herramientas/.cache/relieve.png").extract({ left: 0, top: 60, width: A, height: AH }).composite([{ input: velo, blend: "dest-in" }]).png().toBuffer();
-  for (const w of [800, 1600]) {
-    await sharp(portada).resize(w).avif({ quality: 55 }).toFile(`public/img/illimani-${w}.avif`);
-    await sharp(portada).resize(w).webp({ quality: 80 }).toFile(`public/img/illimani-${w}.webp`);
-  }
 }
 
 // ---- 2. Cuadrícula para el tejido: 0 cielo, 1-4 nieve, 5-8 roca

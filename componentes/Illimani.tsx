@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 
-/** El Illimani nevado de la portada: se desvanece al bajar. */
+/** El Illimani y las casas de La Paz en la portada: se desvanece al bajar. */
 export function Illimani() {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -17,8 +17,8 @@ export function Illimani() {
   return (
     <div className="illimani" ref={ref} aria-hidden="true">
       <picture>
-        <source type="image/avif" srcSet="/img/illimani-800.avif 800w, /img/illimani-1600.avif 1600w" sizes="(max-width: 860px) 150vw, 66vw" />
-        <img src="/img/illimani-1600.webp" srcSet="/img/illimani-800.webp 800w, /img/illimani-1600.webp 1600w" sizes="(max-width: 860px) 150vw, 66vw" width={2400} height={640} alt="" decoding="async" />
+        <source type="image/avif" srcSet="/img/illimani-800.avif 800w, /img/illimani-1600.avif 1600w" sizes="(max-width: 860px) 130vw, 62vw" />
+        <img src="/img/illimani-1600.webp" srcSet="/img/illimani-800.webp 800w, /img/illimani-1600.webp 1600w" sizes="(max-width: 860px) 130vw, 62vw" width={2400} height={1240} alt="" decoding="async" />
       </picture>
     </div>
   );
