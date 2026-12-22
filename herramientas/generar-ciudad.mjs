@@ -74,10 +74,12 @@ for (const a of [2400, 1200]) {
     { input: barrio, top: 120, left: 0 },
   ];
   const junto = await sharp({ create: { width: W, height: PH, channels: 4, background: "#0000" } }).composite(capas).png().toBuffer();
-  const portada = await sharp(junto).composite([{ input: velo, blend: "dest-in" }]).png().toBuffer();
+  // Más color y contraste que en el recorrido, para que resalte sobre el negro
+  const vivo = await sharp(junto).modulate({ saturation: 1.6, brightness: 1.06 }).linear([1.16, 1.16, 1.16, 1], [-12, -12, -12, 0]).png().toBuffer();
+  const portada = await sharp(vivo).composite([{ input: velo, blend: "dest-in" }]).png().toBuffer();
   for (const a of [800, 1600]) {
     const i = sharp(portada).resize(a);
-    await i.clone().avif({ quality: 52 }).toFile(`public/img/illimani-${a}.avif`);
+    await i.clone().avif({ quality: 56 }).toFile(`public/img/illimani-${a}.avif`);
     await i.clone().webp({ quality: 74 }).toFile(`public/img/illimani-${a}.webp`);
   }
 }
