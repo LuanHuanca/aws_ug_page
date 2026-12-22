@@ -13,7 +13,7 @@ const onda = (x1: number, x2: number, y: number, x0: number, largo: number, alto
 
 /** Reparte las 12 partes en filas que van y vuelven, y traza un solo cable continuo por todas. */
 function trazar({ ancho, col, x0, paso, alto, onda: a, giro }: { ancho: number; col: number; x0: number; paso: number; alto: number; onda: number; giro: number }) {
-  const filas = RECORRIDO.length / col, y = (f: number) => 26 + f * alto, xf = x0 + paso * (col - 1);
+  const filas = RECORRIDO.length / col, y = (f: number) => 30 + f * alto, xf = x0 + paso * (col - 1);
   const pos: P[] = RECORRIDO.map((_, i) => { const f = Math.floor(i / col), c = i % col; return [f % 2 ? xf - c * paso : x0 + c * paso, y(f) + a]; });
   let d = "M";
   for (let f = 0; f < filas; f++) {
@@ -21,13 +21,28 @@ function trazar({ ancho, col, x0, paso, alto, onda: a, giro }: { ancho: number; 
     d += onda(f ? a1 : a1 - paso * 8, ultima ? b1 + s * paso * 8 : b1, y(f), x0, paso, a);
     if (!ultima) d += `C${b1 + s * giro} ${y(f) + a} ${b1 + s * giro} ${y(f + 1) + a} ${b1} ${y(f + 1) + a}L`;
   }
-  return { d, pos, ancho, alto: filas * alto };
+  // Una torre en la cresta que queda entre cada par de columnas
+  const torres: P[] = [];
+  for (let f = 0; f < filas; f++) for (let c = 0; c < col - 1; c += col > 3 ? 2 : 1) torres.push([x0 + paso * (c + 0.5), y(f) - a]);
+  return { d, pos, torres, ancho, alto: filas * alto };
 }
 const GRANDE = trazar({ ancho: 1240, col: 6, x0: 104, paso: 198, alto: 262, onda: 15, giro: 176 });
 const CHICO = trazar({ ancho: 360, col: 3, x0: 62, paso: 118, alto: 188, onda: 8, giro: 82 });
 
-const Cable = ({ d, w, h, clase }: { d: string; w: number; h: number; clase: string }) => (
-  <svg className={`cable ${clase}`} viewBox={`0 0 ${w} ${h}`} preserveAspectRatio="none" aria-hidden="true"><path d={d} className="retorno" transform="translate(0 -8)" /><path d={d} /></svg>
+/** Torre con su travesaño y poleas; el poste se desvanece hacia abajo. */
+const Torre = ({ x, y, k }: { x: number; y: number; k: number }) => (
+  <g transform={`translate(${x} ${y}) scale(${k})`}>
+    <path d="M-4.5 6H4.5L7 170H-7Z" fill={`url(#poste-${k === 1 ? "de-grande" : "de-chico"})`} /><path d="M-26 8H26L20 16H-20Z" fill="#a9adc4" /><path d="M-26 8H26" stroke="#e3e6f2" strokeWidth="2" />
+    {[-21, -10.5, 10.5, 21].map((c) => <g key={c}><circle cx={c} cy="4.5" r="4.5" fill="#2a2740" /><circle cx={c} cy="4.5" r="1.8" fill="#c3c7da" /></g>)}
+  </g>
+);
+const Cable = ({ t, k, clase }: { t: ReturnType<typeof trazar>; k: number; clase: string }) => (
+  <svg className={`cable ${clase}`} viewBox={`0 0 ${t.ancho} ${t.alto}`} preserveAspectRatio="none" aria-hidden="true">
+    <linearGradient id={`poste-${clase}`} x2="0" y2="1"><stop stopColor="#c3c7da" /><stop offset=".55" stopColor="#8a8fab" /><stop offset="1" stopColor="#8a8fab" stopOpacity="0" /></linearGradient>
+    <path d={t.d} className="retorno" transform={`translate(0 ${-9 * k})`} />
+    {t.torres.map(([x, y]) => <Torre key={`${x}-${y}`} x={x} y={y} k={k} />)}
+    <path d={t.d} />
+  </svg>
 );
 
 export function Vibora() {
@@ -38,8 +53,8 @@ export function Vibora() {
         <a className="boton claro" href="/encuentros/">Ver los {ENCUENTROS.length} encuentros</a>
       </div>
       <div className="linea-tele">
-        <Cable d={GRANDE.d} w={GRANDE.ancho} h={GRANDE.alto} clase="de-grande" />
-        <Cable d={CHICO.d} w={CHICO.ancho} h={CHICO.alto} clase="de-chico" />
+        <Cable t={GRANDE} k={1} clase="de-grande" />
+        <Cable t={CHICO} k={0.5} clase="de-chico" />
         <ol>
           {RECORRIDO.map((p, i) => {
             const [x, y] = GRANDE.pos[i], [mx, my] = CHICO.pos[i];
