@@ -1,7 +1,7 @@
 // Recorrido del teleférico, en orden: 9 cabinas (encuentros del grupo) y 3 paradas (grupos universitarios).
 export type Parte =
   | { tipo: "cabina"; id: string; titulo: string; cuando: string; tono: string }
-  | { tipo: "parada"; sigla: string; nombre: string; logo: string; url: string };
+  | { tipo: "parada"; sigla: "UMSA" | "UCB" | "UPB"; nombre: string; logo: string; url: string };
 
 const sbg = (s: string) => `https://www.meetup.com/aws-sbg-at-${s}/`;
 export const RECORRIDO: Parte[] = [

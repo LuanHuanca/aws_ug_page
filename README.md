@@ -15,8 +15,8 @@ NEXT_PUBLIC_SITE_URL=https://tu-dominio npm run build      # genera /out
 ## Qué editar
 
 - `datos/contenido.ts`: enlaces, temas, formas de participar y preguntas.
-- `datos/recorrido.ts`: cabinas y paradas del teleférico. Cada cabina usa `public/img/encuentros/<id>.webp` (480 × 270).
-- `datos/encuentros.json`: lista completa de encuentros.
+- `datos/recorrido.ts`: cabinas y paradas del teleférico. El dibujo de cada parada está en `componentes/Estaciones.tsx`.
+- `datos/encuentros.json`: tarjetas de `/encuentros/`. Con `"afiche": true` se usa `public/img/encuentros/<id>.webp` (640 × 360); sin él, la tarjeta muestra símbolos de la marca.
 - `datos/simbolos.ts`: colores e iconos propios.
 - `app/globals.css`: estilos.
 

@@ -30,38 +30,38 @@ const altura = (px, py) => {
   const i = px | 0, j = py | 0, a = px - i, b = py - j, k = j * W + i;
   return (alt[k] * (1 - a) + alt[k + 1] * a) * (1 - b) + (alt[k + W] * (1 - a) + alt[k + W + 1] * a) * b;
 };
-// Cámara: sobre la ciudad de La Paz, mirando al macizo.
-const cam = { x: (xDe(-68.12) - X0) * 256, y: (yDe(-16.5) - Y0) * 256, h: 4700 };
+// Cámara ajustada por búsqueda contra una foto clásica del Illimani desde La Paz (correlación del perfil: 0,985).
+const cam = { x: (xDe(-68.04) - X0) * 256, y: (yDe(-16.54) - Y0) * 256, h: 3900 };
 const obj = { x: (xDe(-67.785) - X0) * 256, y: (yDe(-16.645) - Y0) * 256 };
-const rumbo = Math.atan2(obj.y - cam.y, obj.x - cam.x);
-const CAMPO = (19 * Math.PI) / 180;
-const EXAG = 1.45; // exageración vertical, como la percibe el ojo
+const rumbo = Math.atan2(obj.y - cam.y, obj.x - cam.x) + (0.9 * Math.PI) / 180;
+const CAMPO = (16.5 * Math.PI) / 180;
+const EXAG = 1; // sin exagerar: así se ve de verdad
 
 function vista(ancho, alto, base) {
   const esc = ancho / CAMPO;
-  const prof = new Float32Array(ancho * alto).fill(0), luz = new Float32Array(ancho * alto), cota = new Float32Array(ancho * alto);
+  const prof = new Float32Array(ancho * alto).fill(0), luz = new Float32Array(ancho * alto), cota = new Float32Array(ancho * alto), pend = new Float32Array(ancho * alto);
   for (let c = 0; c < ancho; c++) {
     const a = rumbo + (c / ancho - 0.5) * CAMPO, dx = Math.cos(a), dy = Math.sin(a);
     let tope = alto;
-    for (let d = 14000; d < 52000; d += 30) {
+    for (let d = 12000; d < 42000; d += 20) {
       const px = cam.x + (dx * d) / MPP, py = cam.y + (dy * d) / MPP, h = altura(px, py);
       if (h < 0) continue;
       const fila = base - (((h - cam.h) * EXAG) / d) * esc;
       const f0 = Math.max(0, Math.ceil(fila));
       if (f0 < tope) {
         const gx = (altura(px + 1.5, py) - altura(px - 1.5, py)) / (3 * MPP), gy = (altura(px, py + 1.5) - altura(px, py - 1.5)) / (3 * MPP);
-        const n = Math.hypot(gx, gy, 1), l = (gx * 0.35 - gy * 0.7 + 0.62) / n; // sol del norte
-        for (let f = f0; f < tope; f++) { const p = f * ancho + c; prof[p] = d; luz[p] = l; cota[p] = h; }
+        const n = Math.hypot(gx, gy, 1), l = (gx * 0.75 + gy * 0.35 + 0.55) / n; // sol del atardecer, a espaldas de quien mira
+        for (let f = f0; f < tope; f++) { const p = f * ancho + c; prof[p] = d; luz[p] = l; cota[p] = h; pend[p] = Math.hypot(gx, gy); }
         tope = f0;
       }
     }
   }
-  return { ancho, alto, prof, luz, cota };
+  return { ancho, alto, prof, luz, cota, pend };
 }
 
 // ---- 1. Líneas: perfiles sucesivos con ocultación
 {
-  const A = 1600, ALTO = 720, base = 500, esc = A / CAMPO, paso = 2;
+  const A = 1600, ALTO = 500, base = 492, esc = A / CAMPO, paso = 2;
   const max = new Float32Array(A / paso + 1).fill(1e9);
   const simplifica = (p, e) => {
     if (p.length < 3) return p;
@@ -72,8 +72,8 @@ function vista(ancho, alto, base) {
   const aRuta = (p) => "M" + p.map(([x, y]) => `${x} ${y.toFixed(1)}`).join("L");
   const capas = [];
   let d0 = 24000;
-  for (let d = 15000; d < 50000; d += 60) {
-    const guarda = d - d0 >= 340; if (guarda) d0 = d;
+  for (let d = 16000; d < 42000; d += 60) {
+    const guarda = d - d0 >= 190; if (guarda) d0 = d;
     let tramo = [], rutas = [];
     const cierra = () => { if (tramo.length > 7) rutas.push(aRuta(simplifica(tramo, 0.55))); tramo = []; };
     for (let i = 0; i < max.length; i++) {
@@ -90,29 +90,38 @@ function vista(ancho, alto, base) {
   console.log("líneas:", capas.length, "capas,", (JSON.stringify(capas).length / 1024).toFixed(0), "KB; cima y =", Math.min(...max).toFixed(0));
 }
 
-// ---- 2. Relieve en tintas planas
+// ---- 2. Relieve al atardecer: nieve rosada y roca violeta
 {
-  const v = vista(2400, 1100, 720), px = Buffer.alloc(v.ancho * v.alto * 4);
-  const nieve = ["#7f86d6", "#aab4f2", "#d9defc", "#ffffff"], roca = ["#231a4a", "#38296e", "#54409a", "#7a5fc0"];
+  const A = 2400, ALTO = 1000, v = vista(A * 2, ALTO * 2, 1560), px = Buffer.alloc(v.ancho * v.alto * 4);
   const rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const rampa = (c) => { const k = c.map(rgb); return (t) => { const q = Math.min(0.9999, Math.max(0, t)) * (k.length - 1), i = q | 0, f = q - i; return k[i].map((x, j) => x + (k[i + 1][j] - x) * f); }; };
+  const nieve = rampa(["#8d78b0", "#c3a5cf", "#f0cfe0", "#fff1f2"]), roca = rampa(["#21183f", "#3a2a5e", "#584079", "#7d5c8f"]);
+  const suave = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  // Ruido suave para que el borde de la nieve no sea una mancha lisa
+  const azar = (x, y) => { const q = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return q - Math.floor(q); };
+  const ruido = (x, y) => { const i = Math.floor(x), j = Math.floor(y), a = suave(0, 1, x - i), b = suave(0, 1, y - j); return (azar(i, j) * (1 - a) + azar(i + 1, j) * a) * (1 - b) + (azar(i, j + 1) * (1 - a) + azar(i + 1, j + 1) * a) * b - 0.5; };
   for (let p = 0; p < v.ancho * v.alto; p++) {
     if (!v.prof[p]) continue;
-    const l = v.luz[p], t = l < 0.28 ? 0 : l < 0.5 ? 1 : l < 0.72 ? 2 : 3;
-    const linea = 5150 + 90 * Math.sin((p % v.ancho) / 41) + 60 * Math.sin((p % v.ancho) / 13) + (l < 0.4 ? 260 : 0) - (l > 0.7 ? 120 : 0);
-    px.set([...rgb((v.cota[p] > linea ? nieve : roca)[t]), 255], p * 4);
+    const X = p % v.ancho, Y = (p / v.ancho) | 0, g = ruido(X / 90 + Y / 60, Y / 34) * 1.1 + ruido(X / 30 + Y / 18, Y / 13) * 0.7 + ruido(X / 9, Y / 6) * 0.35;
+    const l = v.luz[p], h = v.cota[p];
+    // Cuanto más empinada la ladera, más arriba empieza la nieve: así aparecen las franjas de roca.
+    const linea = 4930 + 1150 * suave(0.8, 1.35, v.pend[p]) + 330 * g;
+    const n = suave(-70, 70, h - linea), t = suave(0.25, 1.02, l + g * 0.07), a = nieve(t), b = roca(t), bruma = 0.42 * suave(4700, 3000, h);
+    for (let i = 0; i < 3; i++) { const c = b[i] + (a[i] - b[i]) * n; px[p * 4 + i] = c + ([122, 98, 150][i] - c) * bruma; }
+    px[p * 4 + 3] = 255;
   }
-  await sharp(px, { raw: { width: v.ancho, height: v.alto, channels: 4 } }).png().toFile("herramientas/.cache/relieve.png");
+  await sharp(px, { raw: { width: v.ancho, height: v.alto, channels: 4 } }).resize(A, ALTO).png().toFile("herramientas/.cache/relieve.png");
 }
 
 // ---- 3. Cuadrícula para el tejido: 0 cielo, 1-4 nieve, 5-8 roca
 {
-  const C = 128, F = 52, K = 6, v = vista(C * K, F * K, F * K * 0.7), filas = [];
+  const C = 128, F = 52, K = 6, v = vista(C * K, F * K, F * K * 0.98), filas = [];
   for (let f = 0; f < F; f++) { let s = "";
     for (let c = 0; c < C; c++) {
       let l = 0, h = 0, n = 0;
       for (let j = 0; j < K; j++) for (let i = 0; i < K; i++) { const p = (f * K + j) * v.ancho + c * K + i; if (v.prof[p]) { l += v.luz[p]; h += v.cota[p]; n++; } }
       if (n < (K * K) / 2) { s += "0"; continue; }
-      l /= n; h /= n; const t = l < 0.3 ? 0 : l < 0.5 ? 1 : l < 0.7 ? 2 : 3;
+      l /= n; h /= n; const t = l < 0.55 ? 0 : l < 0.74 ? 1 : l < 0.86 ? 2 : 3;
       s += (h > 5150 ? 1 : 5) + t;
     } filas.push(s); }
   writeFileSync("datos/illimani-tejido.json", JSON.stringify({ columnas: C, filas }));

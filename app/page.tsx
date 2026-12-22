@@ -1,31 +1,18 @@
-import { Bloque } from "@/componentes/Bloque";
 import { Cubos } from "@/componentes/Cubos";
 import { Illimani } from "@/componentes/Illimani";
 import { Micro } from "@/componentes/Micro";
+import { Cabecera, Pie } from "@/componentes/Marco";
 import { Tejido } from "@/componentes/Tejido";
 import { SIMBOLOS } from "@/datos/simbolos";
+import { Temas } from "@/componentes/Temas";
 import { Vibora } from "@/componentes/Vibora";
-import { COMUNIDAD, MEETUP, PARTICIPAR, PREGUNTAS, TEMAS, WHATSAPP, YOUTUBE } from "@/datos/contenido";
-
-const MENU = [["#temas", "Temas"], ["#eventos", "Recorrido"], ["#participa", "Participa"], ["#preguntas", "Preguntas"]];
-const Logo = () => (
-  <a className="logo" href="#inicio">
-    <Bloque simbolo="montana" color="naranja" />
-    <span className="logo-aws"><img src="/img/aws.svg" alt="AWS" width={478} height={296} /></span>
-    <span>User Group<br />La Paz</span>
-  </a>
-);
+import { COMUNIDAD, MEETUP, PARTICIPAR, PREGUNTAS, WHATSAPP, YOUTUBE } from "@/datos/contenido";
 
 export default function Inicio() {
   const datos = { "@context": "https://schema.org", "@type": "Organization", name: "AWS User Group La Paz", sameAs: [MEETUP, YOUTUBE], foundingDate: "2023-07-18", address: { "@type": "PostalAddress", addressLocality: "La Paz", addressCountry: "BO" } };
   return (
     <>
-      <a className="saltar" href="#contenido">Saltar al contenido</a>
-      <header className="cabecera">
-        <Logo />
-        <nav aria-label="Principal">{MENU.map(([h, t]) => <a key={h} href={h}>{t}</a>)}</nav>
-        <a className="boton" href={MEETUP}>Únete</a>
-      </header>
+      <Cabecera />
       <main id="contenido">
         <section className="portada" id="inicio">
           <Illimani />
@@ -38,13 +25,12 @@ export default function Inicio() {
         </section>
         <Micro />
 
-        <section className="encuentros ancho" id="temas">
-          <div>
-            <h2>Charlas, talleres y café</h2>
-            <p className="grande">Ya somos {COMUNIDAD.miembros} personas: gente que programa, que cuida servidores, que estudia o que recién abre su primera cuenta. Nos vemos en cafés, oficinas y universidades de La Paz, y también en línea.</p>
-            <a className="boton" href={`${MEETUP}events/`}>Ver próximas fechas</a>
+        <section className="intro ancho" id="temas">
+          <div className="intro-texto">
+            <h2>¿Qué línea tomas hoy?</h2>
+            <p className="grande">Ya somos {COMUNIDAD.miembros} personas aprendiendo juntas en cafés, oficinas y universidades de La Paz, y también en línea. Elige un tema y súbete.</p>
           </div>
-          <ul>{TEMAS.map((t) => <li key={t.tema}><Bloque simbolo={t.simbolo} color={t.color} />{t.tema}</li>)}</ul>
+          <Temas />
         </section>
 
         <Vibora />
@@ -68,11 +54,7 @@ export default function Inicio() {
           </div>
         </section>
       </main>
-      <footer className="pie">
-        <Logo />
-        <nav aria-label="Enlaces">{MENU.map(([h, t]) => <a key={h} href={h}>{t}</a>)}<a href={MEETUP}>Meetup</a><a href={WHATSAPP}>WhatsApp</a><a href={YOUTUBE}>YouTube</a><a href="https://www.meetup.com/aws-girls-bolivia/">AWS Girls Bolivia</a><a href="https://day.awscommunity.org.bo/">AWS Community Day Bolivia</a></nav>
-        <p>Comunidad organizada por voluntarios; este sitio no pertenece a Amazon ni lo representa. AWS y Amazon Web Services son marcas de Amazon.com, Inc. o sus afiliadas. El Illimani de esta página está trazado con datos de elevación de <a href="https://registry.opendata.aws/terrain-tiles/">Terrain Tiles</a>.</p>
-      </footer>
+      <Pie />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(datos) }} />
     </>
   );
