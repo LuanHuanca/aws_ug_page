@@ -11,23 +11,21 @@ const onda = (x1: number, x2: number, y: number, x0: number, largo: number, alto
   return Array.from({ length: n + 1 }, (_, i) => { const x = x1 + ((x2 - x1) * i) / n; return `${x.toFixed(1)} ${(y + alto * Math.cos((2 * Math.PI * (x - x0)) / largo)).toFixed(1)}`; }).join("L");
 };
 
-/** Reparte las 12 partes en filas que van y vuelven, y traza un solo cable continuo por todas. */
-function trazar({ ancho, col, x0, paso, alto, onda: a, giro }: { ancho: number; col: number; x0: number; paso: number; alto: number; onda: number; giro: number }) {
-  const filas = RECORRIDO.length / col, y = (f: number) => 30 + f * alto, xf = x0 + paso * (col - 1);
-  const pos: P[] = RECORRIDO.map((_, i) => { const f = Math.floor(i / col), c = i % col; return [f % 2 ? xf - c * paso : x0 + c * paso, y(f) + a]; });
+type Trazo = { ancho: number; alto: number; x: number[]; y0: number; paso: number; onda: number; parada: (fila: number) => P; giro: number; torres: number[]; fin: string };
+/** Tres filas de tres cabinas que van y vuelven; cada parada queda fija en la esquina donde el cable da la vuelta. */
+function trazar({ ancho, alto, x, y0, paso, onda: a, parada, giro, torres, fin }: Trazo) {
+  const L = x[1] - x[0], y = (f: number) => y0 + f * paso, borde = giro > 100 ? L / 2 : 0, s = borde ? -a : a;
+  const pos: P[] = RECORRIDO.map((_, i) => { const f = i >> 2, c = i % 4; return c === 3 ? parada(f) : [x[f % 2 ? 2 - c : c], y(f) + a]; });
   let d = "M";
-  for (let f = 0; f < filas; f++) {
-    const [a1, b1] = f % 2 ? [xf, x0] : [x0, xf], s = f % 2 ? -1 : 1, ultima = f === filas - 1;
-    d += onda(f ? a1 : a1 - paso * 8, ultima ? b1 + s * paso * 8 : b1, y(f), x0, paso, a);
-    if (!ultima) d += `C${b1 + s * giro} ${y(f) + a} ${b1 + s * giro} ${y(f + 1) + a} ${b1} ${y(f + 1) + a}L`;
+  for (let f = 0; f < 3; f++) {
+    const m = f % 2 ? -1 : 1, desde = f % 2 ? x[2] + borde : x[0] - borde, hasta = f % 2 ? x[0] - borde : x[2] + borde;
+    d += onda(f ? desde : desde - L * 6, hasta, y(f), x[0], L, a);
+    d += f < 2 ? `C${hasta + m * giro} ${y(f) + s} ${hasta + m * giro} ${y(f + 1) + s} ${hasta} ${y(f + 1) + s}L` : fin;
   }
-  // Una torre en la cresta que queda entre cada par de columnas
-  const torres: P[] = [];
-  for (let f = 0; f < filas; f++) for (let c = 0; c < col - 1; c += col > 3 ? 2 : 1) torres.push([x0 + paso * (c + 0.5), y(f) - a]);
-  return { d, pos, torres, ancho, alto: filas * alto };
+  return { d, pos, ancho, alto, torres: [0, 1, 2].flatMap((f) => torres.map((t): P => [t, y(f) - a])) };
 }
-const GRANDE = trazar({ ancho: 1240, col: 6, x0: 104, paso: 198, alto: 262, onda: 15, giro: 176 });
-const CHICO = trazar({ ancho: 360, col: 3, x0: 62, paso: 118, alto: 188, onda: 8, giro: 82 });
+const GRANDE = trazar({ ancho: 1240, alto: 756, x: [400, 620, 840], y0: 40, paso: 242, onda: 14, giro: 224, torres: [510, 730], parada: (f) => [f % 2 ? 122 : 1118, f < 2 ? 50 + f * 242 : 536], fin: "C1050 510 1118 505 1118 545" });
+const CHICO = trazar({ ancho: 360, alto: 884, x: [62, 180, 298], y0: 30, paso: 288, onda: 8, giro: 82, torres: [121, 239], parada: (f) => [f % 2 ? 122 : 238, 30 + f * 288 + 180], fin: "C378 614 376 760 330 800" });
 
 /** Torre con su travesaño y poleas; el poste se desvanece hacia abajo. */
 const Torre = ({ x, y, k }: { x: number; y: number; k: number }) => (
