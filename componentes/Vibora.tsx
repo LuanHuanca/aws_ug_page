@@ -5,38 +5,45 @@ import { Estacion } from "./Estaciones";
 import { Cabina } from "./Pasajeros";
 
 type P = [number, number];
-/** Tramo ondulado: el punto más bajo de cada onda cae justo en una cabina (x0 + k·largo). */
-const onda = (x1: number, x2: number, y: number, x0: number, largo: number, alto: number) => {
-  const n = Math.ceil(Math.abs(x2 - x1) / (largo / 16));
-  return Array.from({ length: n + 1 }, (_, i) => { const x = x1 + ((x2 - x1) * i) / n; return `${x.toFixed(1)} ${(y + alto * Math.cos((2 * Math.PI * (x - x0)) / largo)).toFixed(1)}`; }).join("L");
-};
-
-type Trazo = { ancho: number; alto: number; x: number[]; y0: number; paso: number; onda: number; parada: (fila: number) => P; giro: number; torres: number[]; fin: string };
-/** Tres filas de tres cabinas que van y vuelven; cada parada queda fija en la esquina donde el cable da la vuelta. */
-function trazar({ ancho, alto, x, y0, paso, onda: a, parada, giro, torres, fin }: Trazo) {
-  const L = x[1] - x[0], y = (f: number) => y0 + f * paso, borde = giro > 100 ? L / 2 : 0, s = borde ? -a : a;
-  const pos: P[] = RECORRIDO.map((_, i) => { const f = i >> 2, c = i % 4; return c === 3 ? parada(f) : [x[f % 2 ? 2 - c : c], y(f) + a]; });
+type Tramo = { x: number[]; y: number }; // columnas de las tres cabinas, en orden de bajada, y altura de la primera
+type Trazo = { ancho: number; alto: number; tramos: Tramo[]; caida: number; onda: number; antes: number; despues: number; giro: number; paradas: P[]; final: number; fin?: (x: number, y: number) => string };
+/** El cable baja en diagonal de lado a lado; cuelga un poco en cada cabina y sube en cada torre. Las paradas van en las vueltas. */
+function trazar({ ancho, alto, tramos, caida, onda, antes, despues, giro, paradas, final, fin }: Trazo) {
+  const y = (t: Tramo, x: number) => t.y + (x - t.x[0]) * Math.sign(t.x[1] - t.x[0]) * caida + onda * Math.cos((2 * Math.PI * (x - t.x[0])) / (t.x[1] - t.x[0]));
+  const n = (v: number) => v.toFixed(1);
   let d = "M";
-  for (let f = 0; f < 3; f++) {
-    const m = f % 2 ? -1 : 1, desde = f % 2 ? x[2] + borde : x[0] - borde, hasta = f % 2 ? x[0] - borde : x[2] + borde;
-    d += onda(f ? desde : desde - L * 6, hasta, y(f), x[0], L, a);
-    d += f < 2 ? `C${hasta + m * giro} ${y(f) + s} ${hasta + m * giro} ${y(f + 1) + s} ${hasta} ${y(f + 1) + s}L` : fin;
-  }
-  return { d, pos, ancho, alto, torres: [0, 1, 2].flatMap((f) => torres.map((t): P => [t, y(f) - a])) };
+  tramos.forEach((t, f) => {
+    const L = t.x[1] - t.x[0], m = Math.sign(L), a = t.x[0] - L * (f ? antes : 4), b = t.x[2] + L * (f < 2 ? despues : final), pasos = Math.round(Math.abs((b - a) / L) * 16);
+    d += Array.from({ length: pasos + 1 }, (_, i) => { const x = a + ((b - a) * i) / pasos; return `${n(x)} ${n(y(t, x))}`; }).join("L");
+    const s = tramos[f + 1];
+    if (!s) { d += fin?.(b, y(t, b)) ?? ""; return; }
+    const c = s.x[0] - (s.x[1] - s.x[0]) * antes, g = giro * caida * 0.6;
+    d += `C${n(b + m * giro)} ${n(y(t, b) + g)} ${n(c + m * giro)} ${n(y(s, c) - g)} ${n(c)} ${n(y(s, c))}L`;
+  });
+  const pos: P[] = RECORRIDO.map((_, i) => { const t = tramos[i >> 2], c = i % 4; return c === 3 ? paradas[i >> 2] : [t.x[c], y(t, t.x[c])]; });
+  const torres = tramos.flatMap((t) => [0, 1].map((c): P => { const x = (t.x[c] + t.x[c + 1]) / 2; return [x, y(t, x)]; }));
+  return { d, pos, torres, ancho, alto };
 }
-const GRANDE = trazar({ ancho: 1240, alto: 756, x: [400, 620, 840], y0: 40, paso: 242, onda: 14, giro: 224, torres: [510, 730], parada: (f) => [f % 2 ? 122 : 1118, f < 2 ? 50 + f * 242 : 536], fin: "C1050 510 1118 505 1118 545" });
-const CHICO = trazar({ ancho: 360, alto: 884, x: [62, 180, 298], y0: 30, paso: 288, onda: 8, giro: 82, torres: [121, 239], parada: (f) => [f % 2 ? 122 : 238, 30 + f * 288 + 180], fin: "C378 614 376 760 330 800" });
+const GRANDE = trazar({
+  ancho: 1440, alto: 1440, caida: 0.255, onda: 12, antes: 0.5, despues: 1.5, giro: 150,
+  tramos: [{ x: [250, 500, 750], y: 388 }, { x: [1040, 805, 570], y: 697 }, { x: [420, 685, 950], y: 1034 }],
+  paradas: [[1280, 566], [130, 872], [1290, 1196]], final: 1.02,
+});
+const CHICO = trazar({
+  ancho: 360, alto: 1620, caida: 0.525, onda: 7, antes: 0, despues: 0, giro: 80,
+  tramos: [{ x: [62, 180, 298], y: 335 }, { x: [298, 180, 62], y: 760 }, { x: [62, 180, 298], y: 1185 }],
+  paradas: [[258, 636], [102, 1056], [258, 1486]], final: 0, fin: (x, y) => `C${x + 78} ${y + 40} ${x + 78} ${y + 150} 306 ${y + 206}`,
+});
 
-/** Torre con su travesaño y poleas; el poste se desvanece hacia abajo. */
+/** Torre con su travesaño y poleas, plantada entre las casas. */
 const Torre = ({ x, y, k }: { x: number; y: number; k: number }) => (
   <g transform={`translate(${x} ${y}) scale(${k})`}>
-    <path d="M-4.5 6H4.5L7 170H-7Z" fill={`url(#poste-${k === 1 ? "de-grande" : "de-chico"})`} /><path d="M-26 8H26L20 16H-20Z" fill="#a9adc4" /><path d="M-26 8H26" stroke="#e3e6f2" strokeWidth="2" />
+    <path d="M-5 6H5L9 200H-9Z" fill="#b4b8cd" /><path d="M1 6H5L9 200H1Z" fill="#7f849f" /><path d="M-17 198H17V212H-17Z" fill="#5d6180" /><path d="M-26 8H26L20 16H-20Z" fill="#a9adc4" /><path d="M-26 8H26" stroke="#e3e6f2" strokeWidth="2" />
     {[-21, -10.5, 10.5, 21].map((c) => <g key={c}><circle cx={c} cy="4.5" r="4.5" fill="#2a2740" /><circle cx={c} cy="4.5" r="1.8" fill="#c3c7da" /></g>)}
   </g>
 );
 const Cable = ({ t, k, clase }: { t: ReturnType<typeof trazar>; k: number; clase: string }) => (
   <svg className={`cable ${clase}`} viewBox={`0 0 ${t.ancho} ${t.alto}`} preserveAspectRatio="none" aria-hidden="true">
-    <linearGradient id={`poste-${clase}`} x2="0" y2="1"><stop stopColor="#c3c7da" /><stop offset=".55" stopColor="#8a8fab" /><stop offset="1" stopColor="#8a8fab" stopOpacity="0" /></linearGradient>
     <path d={t.d} className="retorno" transform={`translate(0 ${-9 * k})`} />
     {t.torres.map(([x, y]) => <Torre key={`${x}-${y}`} x={x} y={y} k={k} />)}
     <path d={t.d} />
@@ -46,6 +53,12 @@ const Cable = ({ t, k, clase }: { t: ReturnType<typeof trazar>; k: number; clase
 export function Vibora() {
   return (
     <section className="vibora" id="recorrido">
+      <picture className="ciudad">
+        <source media="(max-width: 860px)" type="image/avif" srcSet="/img/recorrido-movil-800.avif" />
+        <source media="(max-width: 860px)" type="image/webp" srcSet="/img/recorrido-movil-800.webp" />
+        <source type="image/avif" srcSet="/img/recorrido-1200.avif 1200w, /img/recorrido-2000.avif 2000w" sizes="100vw" />
+        <img src="/img/recorrido-1200.webp" srcSet="/img/recorrido-1200.webp 1200w, /img/recorrido-2000.webp 2000w" sizes="100vw" width={2400} height={2400} alt="Ilustración de La Paz al atardecer: casas de colores en la ladera y el Illimani nevado al fondo" loading="lazy" decoding="async" />
+      </picture>
       <div className="ancho vibora-titulo">
         <div><h2>Nuestro recorrido</h2><p className="grande">Cada cabina es un encuentro del grupo. Cada parada, la comunidad de una universidad.</p></div>
         <a className="boton claro" href="/encuentros/">Ver los {ENCUENTROS.length} encuentros</a>
@@ -56,19 +69,16 @@ export function Vibora() {
         <ol>
           {RECORRIDO.map((p, i) => {
             const [x, y] = GRANDE.pos[i], [mx, my] = CHICO.pos[i];
-            const pos = { "--x": `${(x / GRANDE.ancho) * 100}%`, "--y": `${(y / GRANDE.alto) * 100}%`, "--mx": `${(mx / CHICO.ancho) * 100}%`, "--my": `${(my / CHICO.alto) * 100}%` } as React.CSSProperties;
+            // --s: las cabinas crecen un poco al bajar, porque se acercan
+            const pos = { "--x": `${(x / GRANDE.ancho) * 100}%`, "--y": `${(y / GRANDE.alto) * 100}%`, "--mx": `${(mx / CHICO.ancho) * 100}%`, "--my": `${(my / CHICO.alto) * 100}%`, "--s": [0.92, 1, 1.12][i >> 2] } as React.CSSProperties;
             return p.tipo === "cabina" ? (
-              <li key={p.id} style={pos}><a href={`${MEETUP}events/${p.id}/`}><Cabina n={i} tono={p.tono} foto={p.foto} /><strong>{p.titulo}</strong><small>{p.cuando}</small></a></li>
+              <li key={p.id} style={pos}><a href={`${MEETUP}events/${p.id}/`}><Cabina n={i} tono={p.tono} foto={p.foto} /><span className="rotulo"><strong>{p.titulo}</strong><small>{p.cuando}</small></span></a></li>
             ) : (
-              <li key={p.sigla} style={pos} className="estacion"><a href={p.url}><Estacion sigla={p.sigla} /><span className="cartel"><img src={p.logo} alt="" width={48} height={48} loading="lazy" /><span><strong>Parada {p.sigla}</strong><small>Student Builder Group</small></span></span></a></li>
+              <li key={p.sigla} style={pos} className="estacion"><a href={p.url}><Estacion sigla={p.sigla} /><span className="rotulo"><img src={p.logo} alt="" width={48} height={48} loading="lazy" /><strong>Parada {p.sigla}</strong></span></a></li>
             );
           })}
         </ol>
       </div>
-      <picture className="ciudad">
-        <source type="image/avif" srcSet="/img/la-paz-1200.avif 1200w, /img/la-paz-2400.avif 2400w" sizes="(max-width: 700px) 800px, 100vw" />
-        <img src="/img/la-paz-1200.webp" srcSet="/img/la-paz-1200.webp 1200w, /img/la-paz-2400.webp 2400w" sizes="(max-width: 700px) 800px, 100vw" width={2400} height={1350} alt="Ilustración de La Paz al atardecer, con las casas iluminadas y el Illimani nevado al fondo" loading="lazy" decoding="async" />
-      </picture>
     </section>
   );
 }

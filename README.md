@@ -25,7 +25,7 @@ NEXT_PUBLIC_SITE_URL=https://tu-dominio npm run build      # genera /out
 Los afiches de encuentros vienen del Meetup del grupo. Las ilustraciones son originales y se regeneran con `npm run imagenes`:
 
 - `herramientas/generar-montana.mjs` descarga la elevación real del Illimani (Terrain Tiles, Registry of Open Data on AWS) y produce el relieve y la cuadrícula del cierre.
-- `herramientas/generar-ciudad.mjs` dibuja las laderas de La Paz sobre ese relieve al atardecer, también para la portada.
+- `herramientas/generar-ciudad.mjs` dibuja las casas de La Paz sobre ese relieve: la imagen de la portada (`illimani-*`) y la escena del recorrido, apaisada y para celular (`recorrido-*`).
 
 ## Publicación en el servidor del laboratorio
 

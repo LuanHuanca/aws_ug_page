@@ -104,24 +104,28 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
 .boleto-texto > p:nth-of-type(2) { font-size: 1.125rem; } .boleto-charla { margin-top: 16px; padding-top: 14px; border-top: 2px solid; }
 @keyframes llegar { from { transform: translateX(-130%); } }
 
-/* Teleférico en víbora */
-.vibora { background: linear-gradient(#2f2456, #55427f 45%, #8670a8); color: var(--blanco); padding-top: var(--aire); overflow: hidden; }
-.vibora-titulo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px 40px; }
+/* Recorrido: el teleférico baja en diagonal sobre la ciudad, con el Illimani al fondo */
+.vibora { position: relative; background: linear-gradient(#251a4a, #5a3f8c 18%, #c0729f 34%, #3a2146 40%); color: var(--blanco); overflow: hidden; }
+.ciudad img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.vibora-titulo { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px 40px; padding-top: clamp(48px, 5vw, 76px); }
 .vibora-titulo .grande { margin-top: 10px; }
-.linea-tele { position: relative; width: min(100%, 1240px); aspect-ratio: 1240 / 756; margin: 28px auto 0; }
+.linea-tele { position: relative; width: min(100%, 1440px); aspect-ratio: 1440 / 1440; margin: 0 auto; }
 .cable { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.cable > path { fill: none; stroke: #f3eefc; stroke-width: 2.6; } .cable > .retorno { stroke-width: 1.3; opacity: .4; }
+.cable { filter: drop-shadow(0 3px 2px #0c061acc); } .cable > path { fill: none; stroke: #f6f1ff; stroke-width: 3.4; } .cable > .retorno { stroke-width: 1.8; opacity: .6; }
 .de-chico { display: none; }
-.linea-tele li { position: absolute; left: var(--x); top: var(--y); width: 15.4%; margin-left: -7.7%; text-align: center; line-height: 1.25; }
-.linea-tele li a { display: block; text-decoration: none; }
-.linea-tele .cabina { width: 84%; margin: -4.2% auto 0; }
-.linea-tele strong { display: block; margin-top: 6px; font: 700 1rem/1.2 var(--titular), sans-serif; } .linea-tele small { font-size: .875rem; color: #ece4f7; }
+.linea-tele li { position: absolute; display: grid; left: var(--x); top: var(--y); width: 13.4%; margin-left: -6.7%; text-align: center; line-height: 1.2; }
+.linea-tele li a { display: grid; justify-items: center; justify-self: center; width: 100%; text-decoration: none; }
+.linea-tele .cabina { width: calc(76% * var(--s)); margin: calc(-4% * var(--s)) auto 0; overflow: visible; filter: drop-shadow(0 8px 8px #0c061a99); transition: transform .35s var(--salida); transform-origin: 50% 5%; }
+.linea-tele a:hover .cabina { transform: scale(1.07); }
+.rotulo { display: inline-block; margin-top: 4px; padding: 6px 10px 7px; background: #160e28e0; }
+.rotulo strong { display: block; font: 700 1rem/1.2 var(--titular), sans-serif; white-space: nowrap; } .rotulo small { font-size: .875rem; color: #ddd3ee; }
 .linea-tele a:hover strong { text-decoration: underline; text-decoration-color: var(--naranja); text-decoration-thickness: 3px; }
-.linea-tele .estacion { width: 17%; margin-left: -8.5%; }
-.edificio { width: 100%; height: auto; } .edificio text { text-rendering: geometricPrecision; font-family: var(--titular), sans-serif; }
-.cartel { display: flex; align-items: center; gap: 8px; padding: 7px; text-align: left; background: var(--blanco); color: var(--negro); } .cartel img { flex: none; width: 44px; height: 44px; } .cartel strong { margin: 0 !important; font-size: 1.0625rem !important; white-space: nowrap; } .cartel small { display: block; line-height: 1.2; color: var(--gris); }
-.estacion a { transition: transform .35s var(--salida); } .estacion a:hover { transform: translateY(-5px); }
-.ciudad img { width: 100%; height: clamp(250px, 36vw, 600px); margin-top: -8px; object-fit: cover; object-position: 50% 22%; }
+.linea-tele .estacion { width: 14.6%; margin-left: -7.3%; }
+.edificio { width: 100%; height: auto; overflow: visible; transition: transform .35s var(--salida); } .estacion a:hover .edificio { transform: translateY(-5px); }
+.edificio path, .edificio circle { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.edificio .silueta { fill: #160e28; fill-opacity: .5; stroke-width: 2.4; } .edificio .fuerte { fill-opacity: .85; } .edificio .ventana { fill: #ffe08a; stroke: none; }
+.edificio text { text-rendering: geometricPrecision; font-family: var(--titular), sans-serif; fill: #fff; }
+.estacion .rotulo { display: inline-flex; align-items: center; gap: 9px; padding: 5px 12px 5px 5px; } .estacion .rotulo img { width: 34px; height: 34px; }
 
 /* Página de encuentros */
 .pagina-encuentros { background: #edeaf4; padding-bottom: var(--aire); }
@@ -172,7 +176,7 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
 .pie p { font-weight: 600; } .pie svg { display: inline-block; width: 1.05em; height: auto; margin-left: 3px; vertical-align: -.12em; fill: var(--naranja); }
 .pie nav { display: flex; gap: 24px; } .pie nav a { padding: 10px 0; font-size: .9375rem; text-decoration: none; } .pie nav a:hover { text-decoration: underline; }
 
-@media (max-width: 1100px) { .linea-tele { aspect-ratio: 1240 / 890; } .linea-tele strong { font-size: .875rem; } .linea-tele small { font-size: .8125rem; } .cartel { padding: 5px; } .cartel img { width: 32px; height: 32px; } .cartel strong { font-size: .875rem !important; } .cartel small { display: none; } }
+@media (max-width: 1100px) { .linea-tele { aspect-ratio: 1440 / 1900; } .linea-tele li { width: 16%; margin-left: -8%; } .linea-tele .cabina { width: calc(62% * var(--s)); } .rotulo { padding: 5px 7px; } .rotulo strong { font-size: .8125rem; white-space: normal; text-wrap: balance; } .rotulo small { font-size: .75rem; } .estacion .rotulo img { width: 26px; height: 26px; } }
 @media (min-width: 861px) and (max-width: 1240px) { .portada .grande { max-width: 21em; } .illimani img { width: 58%; } }
 @media (max-width: 1000px) { .participa { grid-template-columns: 1fr 1fr; } .temas { grid-template-columns: 1fr; } .lineas { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 860px) {
@@ -185,13 +189,13 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
   .preguntas { grid-template-columns: 1fr; }
   .lineas button { gap: 10px; min-height: 50px; padding-right: 8px; font-size: .9375rem; } .lineas .bloque { width: 50px; height: 50px; }
   .boleto { grid-template-columns: 104px minmax(0, 1fr); padding: 0 18px; min-height: 330px; } .boleto-texto { padding: 64px 0 22px; }
-  .linea-tele { width: min(100%, 480px); aspect-ratio: 360 / 884; margin-top: 20px; }
-  .de-chico { display: block; } .de-grande { display: none; } .cable > path { stroke-width: 2; }
-  .linea-tele li { left: var(--mx); top: var(--my); width: 30%; margin-left: -15%; }
-  .linea-tele .estacion { left: var(--mx); width: 61%; margin-left: -30.5%; } .estacion a { display: flex !important; background: var(--blanco); } .estacion .edificio { flex: none; width: 52%; }
-  .linea-tele .cabina { width: 100%; margin-top: -5%; }
-  .linea-tele strong { margin-top: 3px; font-size: .8125rem; line-height: 1.15; letter-spacing: -.01em; text-wrap: balance; } .linea-tele small { font-size: .75rem; }
-  .cartel { gap: 8px; padding: 8px; } .cartel img { width: 32px; height: 32px; } .cartel strong { font-size: .9375rem !important; white-space: normal; }
+  .linea-tele { width: min(100%, 480px); aspect-ratio: 360 / 1620; }
+  .vibora { background: linear-gradient(#251a4a, #5a3f8c 14%, #c0729f 27%, #3a2146 32%); }
+  .de-chico { display: block; } .de-grande { display: none; } .cable > path { stroke-width: 2.6; } .cable > .retorno { stroke-width: 1.3; }
+  .linea-tele li { left: var(--mx); top: var(--my); width: 32%; margin-left: -16%; }
+  .linea-tele .cabina { width: 92%; margin-top: -4.8%; }
+  .linea-tele .estacion { left: var(--mx); width: 38%; margin-left: -19%; } .estacion .rotulo strong { white-space: nowrap; }
+  .rotulo { margin-top: 2px; padding: 4px 6px 5px; } .rotulo strong { font-size: .8125rem; line-height: 1.12; letter-spacing: -.01em; white-space: normal; text-wrap: balance; } .rotulo small { font-size: .75rem; }
   .filtros p { margin-left: 0; }
   .cierre { align-items: end; min-height: 440px; padding-block: 20px; } .cierre-texto { justify-self: stretch; }
 }
@@ -199,7 +203,7 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
   .acciones { gap: 8px; } .acciones .boton { flex: 1 1 auto; justify-content: center; padding: 0 12px; font-size: .9375rem; }
   .pie { flex-direction: column; gap: 2px; padding-block: 18px 14px; } .pie nav { gap: 20px; }
   .participa { grid-template-columns: 1fr; } .pieza { min-height: 0; flex-direction: row-reverse; justify-content: flex-end; gap: 20px; } .pieza svg { flex: none; width: 64px; height: 64px; } }
-@media (max-width: 350px) { .linea-tele { aspect-ratio: 360 / 980; } .linea-tele small { white-space: nowrap; letter-spacing: -.02em; } .estacion .edificio { width: 48%; } .cartel { gap: 6px; padding: 6px; } .cartel img { width: 28px; height: 28px; } .cartel strong { font-size: .8125rem !important; } .cabecera { gap: 8px; } .cabecera .boton { padding: 0 14px; } .logo { gap: 10px; } }
+@media (max-width: 350px) { .linea-tele { aspect-ratio: 360 / 1840; } .linea-tele small { white-space: nowrap; letter-spacing: -.02em; } .cabecera { gap: 8px; } .cabecera .boton { padding: 0 14px; } .logo { gap: 10px; } }
 /* Con «reducir movimiento» todo queda quieto y en su estado final. El micro es la excepción pedida: pequeño, lento y sin rebote. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

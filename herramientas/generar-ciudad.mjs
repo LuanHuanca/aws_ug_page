@@ -7,15 +7,18 @@ const entre = (a, b) => a + az() * (b - a), elige = (l) => l[(az() * l.length) |
 const mezcla = (a, b, t) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(a.slice(i, i + 2), 16) * (1 - t) + parseInt(b.slice(i, i + 2), 16) * t).toString(16).padStart(2, "0")).join("");
 const LADRILLO = ["#f0703a", "#e25a2b", "#ff8a50", "#d24a24", "#f57f45", "#e8662f"], PINTADA = ["#ffc42e", "#ff5fa2", "#35c6b4", "#f7efe2", "#5b8cff", "#b98cff"];
 const brillos = [];
+let noche = 0.52, pintadas = 0.2; // cuánto se oscurecen los muros y qué parte va pintada de colores
 const BRUMA = "#6b5488", s = [];
 const r = (x, y, w, h, c, e = "") => s.push(`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" fill="${c}"${e}/>`);
 
 const hoyada = (x, k) => { const u = (x - 1230) / 1200; return -Math.pow(Math.abs(u), 1.7) * (300 - k * 210) + Math.sin(x / 170 + k * 9) * 12 * (1 + k); };
 function casa(x, y, w, niebla) {
   const pisos = az() < 0.25 ? 3 : az() < 0.6 ? 2 : 1, h = w * (0.42 * pisos + 0.22);
-  const tinte = (c) => mezcla(mezcla(c, "#2a1a3e", 0.52), BRUMA, niebla), muro = tinte(az() < 0.8 ? elige(LADRILLO) : elige(PINTADA)), sombra = mezcla(muro, "#3a1440", 0.42);
+  const tinte = (c) => mezcla(mezcla(c, "#2a1a3e", noche), BRUMA, niebla), muro = tinte(az() < 1 - pintadas ? elige(LADRILLO) : elige(PINTADA)), sombra = mezcla(muro, "#3a1440", 0.42);
   const lado = w * 0.24, t = y - h, detalle = w > 40;
   r(x, t, w, h + w * 0.5, muro); r(x + w - lado, t, lado, h + w * 0.5, sombra);
+  // Franjas diagonales de color, como las casas de Chualluma
+  if (pintadas > 0.3 && w > 34 && az() < 0.5) for (const p of [0.02, 0.4]) { const alto = h + w * 0.2, b = w * 0.2; s.push(`<path d="M${x + w * p + b * 0.8} ${t}h${b}L${x + w * p + b} ${t + alto}h${-b}Z" fill="${tinte(elige(PINTADA))}"/>`); }
   const techo = az();
   if (techo < 0.42) { // calamina a dos aguas
     const c = tinte(elige(["#c7d3ea", "#9fb1d6", "#d8452e", "#e9eefc"]));
@@ -56,13 +59,6 @@ for (let f = 0; f < FILAS; f++) {
 for (const [x, y, r0] of brillos) s.push(`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r0.toFixed(0)}" fill="url(#f)"/>`);
 const casas = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs><radialGradient id="f"><stop offset="0" stop-color="#ffd98a" stop-opacity=".85"/><stop offset=".25" stop-color="#ffab2e" stop-opacity=".4"/><stop offset="1" stop-color="#ff8a1e" stop-opacity="0"/></radialGradient></defs>${s.join("")}</svg>`);
 const relieve = await sharp("herramientas/.cache/relieve.png").toBuffer();
-const lienzo = await sharp({ create: { width: W, height: H, channels: 4, background: "#0000" } }).composite([{ input: relieve, top: 40, left: 0 }, { input: casas, top: 0, left: 0 }]).png().toBuffer();
-for (const a of [2400, 1200]) {
-  const i = sharp(lienzo).resize(a);
-  const x = await i.clone().avif({ quality: 52, effort: 6 }).toFile(`public/img/la-paz-${a}.avif`), w = await i.clone().webp({ quality: 74 }).toFile(`public/img/la-paz-${a}.webp`);
-  console.log(a, "avif", (x.size / 1024) | 0, "KB · webp", (w.size / 1024) | 0, "KB");
-}
-
 // Portada: el Illimani más alto, con las casas debajo y el lado izquierdo desvanecido para el texto.
 {
   const PH = 1240;
@@ -83,3 +79,29 @@ for (const a of [2400, 1200]) {
     await i.clone().webp({ quality: 74 }).toFile(`public/img/illimani-${a}.webp`);
   }
 }
+
+// Escenas del recorrido: Illimani al fondo y la ciudad bajando hasta el primer plano (una apaisada y otra para celular).
+async function escena({ nombre, ancho, alto, horizonte, alza, w0, w1, monte, salidas }) {
+  s.length = 0; brillos.length = 0; semilla = 2026; noche = 0.5; pintadas = 0.5;
+  for (let y0 = horizonte; y0 < alto + w1; ) {
+    const k = Math.min(1, (y0 - horizonte) / (alto - horizonte)), w = w0 + (w1 - w0) * k ** 0.9, niebla = 0.6 * (1 - k) ** 2.6;
+    const suelo = (x) => y0 - Math.abs((x / ancho - 0.5) * 2) ** 1.6 * alza * (1 - k) + Math.sin((x / ancho) * 14 + k * 23) * w * 0.35;
+    let ladera = `M0 ${alto}`; for (let x = 0; x <= ancho; x += 30) ladera += `L${x} ${suelo(x).toFixed(1)}`;
+    s.push(`<path d="${ladera}L${ancho} ${alto}Z" fill="${mezcla("#3a2146", BRUMA, niebla)}"/>`);
+    for (let x = -w; x < ancho + w; ) {
+      const a = w * entre(0.78, 1.3), y = suelo(x + a / 2) + entre(0, w * 0.2);
+      if (az() < 0.1) { arbol(x + a * 0.4, y + a * 0.1, a * 1.35, niebla); x += a * 0.7; } else { casa(x, y, a, niebla); x += a * entre(0.96, 1.12); }
+    }
+    y0 += w * 0.62;
+  }
+  for (const [x, y, r0] of brillos) s.push(`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(r0 * 0.8).toFixed(0)}" fill="url(#f)"/>`);
+  const ciudad = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${ancho}" height="${alto}"><defs><radialGradient id="f"><stop offset="0" stop-color="#ffd98a" stop-opacity=".7"/><stop offset=".25" stop-color="#ffab2e" stop-opacity=".3"/><stop offset="1" stop-color="#ff8a1e" stop-opacity="0"/></radialGradient></defs>${s.join("")}</svg>`);
+  const cerro = await sharp(relieve).resize(monte.ancho, monte.alto, { fit: "fill" }).extract({ left: Math.round((monte.ancho - ancho) / 2), top: 0, width: ancho, height: monte.alto }).modulate({ saturation: 1.3 }).toBuffer();
+  const todo = await sharp({ create: { width: ancho, height: alto, channels: 4, background: "#0000" } }).composite([{ input: cerro, top: monte.top, left: 0 }, { input: ciudad, top: 0, left: 0 }]).png().toBuffer();
+  await Promise.all(salidas.flatMap((a) => [sharp(todo).resize(a).avif({ quality: 48 }).toFile(`public/img/${nombre}-${a}.avif`), sharp(todo).resize(a).webp({ quality: 68 }).toFile(`public/img/${nombre}-${a}.webp`)]));
+}
+// Cada escena arma su SVG antes de su primer await, así que pueden exportarse a la vez
+await Promise.all([
+  escena({ nombre: "recorrido", ancho: 2400, alto: 2400, horizonte: 860, alza: 270, w0: 30, w1: 165, monte: { ancho: 2400, alto: 1150, top: 250 }, salidas: [1200, 2000] }),
+  escena({ nombre: "recorrido-movil", ancho: 900, alto: 4050, horizonte: 1130, alza: 130, w0: 26, w1: 118, monte: { ancho: 1250, alto: 640, top: 640 }, salidas: [800] }),
+]);
