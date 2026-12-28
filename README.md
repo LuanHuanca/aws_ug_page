@@ -35,6 +35,8 @@ sudo bash despliegue/instalar.sh             # instala, abre el puerto 10000 y r
 sudo bash despliegue/instalar.sh cerrar      # la quita de internet
 ```
 
+Para publicar cambios basta con hacer el commit, ejecutar `construir.sh` y tocar **Actualizar** en la sección Proyectos del panel. `instalar.sh` solo hace falta la primera vez o si cambian `servidor.py` o `landing.service`.
+
 Después se maneja desde el bot con `/encender_landing` y `/apagar_landing`. Solo está en línea mientras el servidor está encendido, y las visitas no evitan el autoapagado. `servidor.py` envía `noindex` porque la dirección es provisional.
 
 ## Marca
