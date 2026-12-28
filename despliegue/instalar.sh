@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Instala o actualiza la landing y la registra en Telegram. Lo ejecutas TÚ (ssm-user):
-#   sudo bash /home/agent/aws-ug-la-paz/despliegue/instalar.sh           # instala y abre a internet
-#   sudo bash /home/agent/aws-ug-la-paz/despliegue/instalar.sh cerrar    # la quita de internet
+#   sudo bash /srv/proyectos/landing/despliegue/instalar.sh           # instala y abre a internet
+#   sudo bash /srv/proyectos/landing/despliegue/instalar.sh cerrar    # la quita de internet
 # Solo toca el puerto 10000 de Tailscale. El panel (443) y MiroFish (8443) quedan igual.
 set -euo pipefail
 [ "$(id -u)" = 0 ] || { echo "Ejecútalo con sudo."; exit 1; }
