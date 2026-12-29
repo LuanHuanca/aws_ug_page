@@ -73,7 +73,7 @@ const relieve = await sharp("herramientas/.cache/relieve.png").toBuffer();
   // Más color y contraste que en el recorrido, para que resalte sobre el negro
   const vivo = await sharp(junto).modulate({ saturation: 1.6, brightness: 1.06 }).linear([1.16, 1.16, 1.16, 1], [-12, -12, -12, 0]).png().toBuffer();
   const portada = await sharp(vivo).composite([{ input: velo, blend: "dest-in" }]).png().toBuffer();
-  for (const a of [800, 1600]) {
+  for (const a of [800, 1100, 1600]) {
     const i = sharp(portada).resize(a);
     await i.clone().avif({ quality: 56 }).toFile(`public/img/illimani-${a}.avif`);
     await i.clone().webp({ quality: 74 }).toFile(`public/img/illimani-${a}.webp`);

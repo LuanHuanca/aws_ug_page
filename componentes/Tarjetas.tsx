@@ -26,7 +26,7 @@ export function Tarjetas() {
           {lista.map((e) => { const i = ENCUENTROS.indexOf(e), tono = TONOS[i % TONOS.length]; return (
             <li key={e.id} style={{ "--tono": tono } as React.CSSProperties}>
               <a href={`${MEETUP}events/${e.id}/`}>
-                {e.afiche ? <img src={`/img/encuentros/${e.id}.webp`} alt="" width={640} height={360} loading={i < 6 ? "eager" : "lazy"} decoding="async" />
+                {e.afiche ? <img src={`/img/encuentros/${e.id}.webp`} alt="" width={640} height={360} loading={i < 3 ? "eager" : "lazy"} decoding="async" />
                   : <svg className="sin-afiche" viewBox="0 0 640 360" aria-hidden="true">{[0, 1, 2].map((k) => <path key={k} transform={`translate(${70 + k * 180} 110) scale(1.4)`} d={SIMBOLOS[FIGURAS[(i * 5 + k * 4) % FIGURAS.length]]} fillRule="evenodd" />)}</svg>}
                 <span className="tarjeta-pie">
                   <time dateTime={e.fecha}><b>{+e.fecha.slice(8)}</b>{MES.format(new Date(e.fecha)).replace(".", "")} {e.fecha.slice(0, 4)}</time>
