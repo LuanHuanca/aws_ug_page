@@ -1,6 +1,6 @@
 {
   // Amplify Gen 3: sitio estático, sin backend ni adaptador.
-  "name": "usergroup-la-paz",
+  "name": "aws-ug-page",
   "deploy": {
     "install": "npm ci --ignore-scripts",
     "build": "npm run build",

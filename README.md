@@ -32,11 +32,11 @@ Los afiches de encuentros vienen del Meetup del grupo. Las ilustraciones son ori
 [`amplify.jsonc`](https://docs.aws.amazon.com/amplify/latest/userguide/yml-specification-syntax.html) define la instalación, la compilación y la carpeta `out`; tiene prioridad sobre lo escrito en la consola. Amplify compila con Node.js 24.
 
 1. En la consola de Amplify, elegir GitHub, el repositorio y la rama `main`.
-2. Antes de crear la aplicación, añadir la variable `NEXT_PUBLIC_SITE_URL=https://usergroup-la-paz.amplify.app`.
+2. Antes de crear la aplicación, añadir la variable `NEXT_PUBLIC_SITE_URL=https://aws-ug-page.amplify.app`.
 3. **Create and deploy**. Se publica de inmediato en una dirección abierta a cualquiera.
 4. Si Amplify asigna otra dirección, o al poner un dominio propio, corregir la variable y volver a desplegar.
 
-Un sitio estático no admite cabeceras propias, así que no se aplican las de `servidor.py` (tampoco `noindex`: los buscadores podrán indexarlo), y Amplify no usa `404.html`. Tras el primer despliegue hay que comprobar `/encuentros/`: la documentación no detalla cómo resuelve las carpetas.
+Un sitio estático no admite cabeceras propias, así que no se aplican las de `servidor.py` (tampoco `noindex`: los buscadores podrán indexarlo), y Amplify no usa `404.html`.
 
 ## Publicación en el servidor del laboratorio
 
