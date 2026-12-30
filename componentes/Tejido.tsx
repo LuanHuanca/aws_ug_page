@@ -2,7 +2,7 @@
 import { useEffect, useRef } from "react";
 import datos from "@/datos/illimani-tejido.json";
 import { SIMBOLOS, type Simbolo } from "@/datos/simbolos";
-import { alAcercarse, bucleVisible, sinMovimiento } from "./util";
+import { bucleVisible, sinMovimiento } from "./util";
 
 const TONOS = ["#ff5a1f", "#ff4d9a", "#ffc61a", "#3ddc4a", "#3b82ff", "#b266ff", "#8a86ff", "#c3c6ff", "#ecebff", "#ffffff", "#2a1a66", "#4a2fa8", "#6b46d8", "#a067ff"];
 const FIG: Simbolo[] = ["rombo", "chakana", "sol", "montana", "nube", "llama"];
@@ -11,7 +11,7 @@ const FRANJAS = [0, 0, 2, 1, 1, 0, 2, 2, 3, 0, 1]; // franjas del cielo, como un
 /** El mismo Illimani de la portada, ahora construido con bloques. Reacciona al puntero. */
 export function Tejido() {
   const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => alAcercarse(ref.current!, () => {
+  useEffect(() => {
     const cv = ref.current!, ctx = cv.getContext("2d")!, quieto = sinMovimiento();
     const { columnas: C, filas } = datos, F = filas.length;
     let lado = 0, cols = 0, c0 = 0, W = 0, H = 0, dpr = 1, sellos: HTMLCanvasElement[] = [];
@@ -72,6 +72,6 @@ export function Tejido() {
       });
     }
     return () => { para(); ro.disconnect(); zona.removeEventListener("pointermove", mueve); zona.removeEventListener("pointerdown", clic); };
-  }), []);
+  }, []);
   return <canvas ref={ref} className="tejido" aria-hidden="true" />;
 }
