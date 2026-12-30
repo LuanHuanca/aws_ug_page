@@ -38,7 +38,7 @@ export default function Inicio() {
         <section className="participa" id="participa">
           <h2>Esto lo construimos entre todos</h2>
           {PARTICIPAR.map((p) => <div key={p.titulo} className={`pieza ${p.color}`}><svg viewBox="0 0 100 100" aria-hidden="true"><path d={SIMBOLOS[p.simbolo]} fillRule="evenodd" /></svg><div><h3>{p.titulo}</h3><p>{p.texto}</p></div></div>)}
-          <p className="participa-pie">¿Tienes una idea o un lugar? Cuéntanos en el <a href={WHATSAPP}>grupo de WhatsApp</a> o por <a href={MEETUP}>Meetup</a>.</p>
+          <p className="participa-pie">Conoce a <a href="/personas/">quienes lideran y dan charlas</a>. ¿Tienes una idea o un lugar? Cuéntanos en el <a href={WHATSAPP}>grupo de WhatsApp</a> o por <a href={MEETUP}>Meetup</a>.</p>
         </section>
 
         <section className="preguntas ancho" id="preguntas">

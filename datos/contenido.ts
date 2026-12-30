@@ -13,7 +13,7 @@ export const LINEAS: Linea[] = [
   { id: "amarilla", linea: "Línea Amarilla", tema: "DevOps", tono: "#ffc61a", simbolo: "rombo", texto: "Del commit a producción: pipelines, automatización y despliegues sin sustos.", charla: { titulo: "DevOps en la nube de AWS y GitHub Actions", id: "316188061", persona: "Yamil Urbina" } },
   { id: "verde", linea: "Línea Verde", tema: "Seguridad", tono: "#3ddc4a", simbolo: "sol", texto: "Proteger lo que construyes, y aprender cómo lo atacarían.", charla: { titulo: "Aprende a proteger tu cluster EKS... atacándolo", id: "317060565", persona: "Sergio Guillen" } },
   { id: "naranja", linea: "Línea Naranja", tema: "Inteligencia artificial", tono: "#ff7a1f", simbolo: "llama", texto: "Agentes, modelos y casos de uso contados por quienes ya los están probando.", charla: { titulo: "Orca: orquestación de agentes", id: "317893739", persona: "Moisés Silva" } },
-  { id: "morada", linea: "Línea Morada", tema: "Desarrollo", tono: "#b266ff", simbolo: "codigo", texto: "Escribir software pensado para la nube desde la primera línea.", charla: { titulo: "Spec Driven Development con Kiro", id: "317060565", persona: "Rodolfo Cantuta" } },
+  { id: "morada", linea: "Línea Morada", tema: "Desarrollo", tono: "#b266ff", simbolo: "codigo", texto: "Escribir software pensado para la nube desde la primera línea.", charla: { titulo: "Spec Driven Development con Kiro", id: "317060565", persona: "Rodolfo Catunta" } },
   { id: "celeste", linea: "Línea Celeste", tema: "Datos", tono: "#4fb4ff", simbolo: "zampona", texto: "Big data y analítica: mover, ordenar y entender mucha información.", charla: { titulo: "AWS en la práctica: OpenClaw y Data Lakes", id: "314342023" } },
 ];
 
