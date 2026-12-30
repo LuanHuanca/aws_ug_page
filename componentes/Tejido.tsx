@@ -57,20 +57,18 @@ export function Tejido() {
     const pos = (e: PointerEvent) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top] as const; };
     const mueve = (e: PointerEvent) => { const [x, y] = pos(e); toca(x, y, 5.5, 1); activo = true; };
     const clic = (e: PointerEvent) => { const [x, y] = pos(e); ondas.push({ x, y, r: 0 }); activo = true; };
-    let activo = true, para = () => {};
-    if (!quieto) {
-      zona.addEventListener("pointermove", mueve, { passive: true }); zona.addEventListener("pointerdown", clic);
-      para = bucleVisible(cv, (dt) => {
-        if (!activo) return;
-        entrada += dt * 0.85;
-        for (const o of ondas) { o.r += dt * 620; for (let a = 0; a < 6.28; a += Math.min(0.3, 40 / (o.r + 20))) toca(o.x + Math.cos(a) * o.r, o.y + Math.sin(a) * o.r, 2.2, 1); }
-        while (ondas.length && ondas[0].r > Math.max(W, H)) ondas.shift();
-        dibuja();
-        let queda = entrada < 1.4 || ondas.length > 0;
-        for (let i = 0; i < energia.length; i++) if (energia[i] > 0) { energia[i] = Math.max(0, energia[i] - dt * 0.9); queda = true; }
-        if (!queda) { dibuja(); activo = false; }
-      });
-    }
+    let activo = true;
+    zona.addEventListener("pointermove", mueve, { passive: true }); zona.addEventListener("pointerdown", clic);
+    const para = bucleVisible(cv, (dt) => {
+      if (!activo) return;
+      entrada += dt * 0.85;
+      for (const o of ondas) { o.r += dt * 620; for (let a = 0; a < 6.28; a += Math.min(0.3, 40 / (o.r + 20))) toca(o.x + Math.cos(a) * o.r, o.y + Math.sin(a) * o.r, 2.2, 1); }
+      while (ondas.length && ondas[0].r > Math.max(W, H)) ondas.shift();
+      dibuja();
+      let queda = entrada < 1.4 || ondas.length > 0;
+      for (let i = 0; i < energia.length; i++) if (energia[i] > 0) { energia[i] = Math.max(0, energia[i] - dt * 0.9); queda = true; }
+      if (!queda) { dibuja(); activo = false; }
+    });
     return () => { para(); ro.disconnect(); zona.removeEventListener("pointermove", mueve); zona.removeEventListener("pointerdown", clic); };
   }, []);
   return <canvas ref={ref} className="tejido" aria-hidden="true" />;

@@ -117,6 +117,9 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
 .linea-tele li a { display: grid; justify-items: center; justify-self: center; width: 100%; text-decoration: none; }
 .linea-tele .cabina { width: calc(76% * var(--s)); margin: calc(-4% * var(--s)) auto 0; overflow: visible; filter: drop-shadow(0 8px 8px #0c061a99); transition: transform .35s var(--salida); transform-origin: 50% 5%; }
 .linea-tele a:hover .cabina { transform: scale(1.07); }
+.linea-tele li .cabina { animation: mecer 2.8s ease-in-out var(--d) infinite alternate; }
+@keyframes mecer { from { rotate: -3.5deg; } to { rotate: 3.5deg; } }
+.cable.viajeras { filter: none; }
 .rotulo { display: inline-block; margin-top: 4px; padding: 6px 10px 7px; background: #160e28e0; }
 .rotulo strong { display: block; font: 700 1rem/1.2 var(--titular), sans-serif; white-space: nowrap; } .rotulo small { font-size: .875rem; color: #ddd3ee; }
 .linea-tele a:hover strong { text-decoration: underline; text-decoration-color: var(--naranja); text-decoration-thickness: 3px; }
@@ -218,10 +221,10 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
   .pie { flex-direction: column; gap: 2px; padding-block: 18px 14px; } .pie nav { gap: 0 20px; }
   .participa { grid-template-columns: 1fr; } .pieza { min-height: 0; flex-direction: row-reverse; justify-content: flex-end; gap: 20px; } .pieza svg { flex: none; width: 64px; height: 64px; } }
 @media (max-width: 350px) { .lineas { grid-template-columns: 1fr; } .boleto { grid-template-columns: 76px minmax(0, 1fr); padding: 0 16px; } .boleto h3 { font-size: 1.5rem; } .pie nav { gap: 0 12px; } .pie nav a { font-size: .875rem; } .linea-tele { aspect-ratio: 360 / 1840; } .linea-tele small { white-space: nowrap; letter-spacing: -.02em; } .cabecera { gap: 8px; } .cabecera .boton { padding: 0 14px; } .logo { gap: 10px; } }
-/* Con «reducir movimiento» todo queda quieto y en su estado final. El micro es la excepción pedida: pequeño, lento y sin rebote. */
+/* Con «reducir movimiento» se quitan los desplazamientos grandes y lo demás va más lento. Los adornos siguen vivos por decisión del grupo. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition: none !important; }
-  .micro { animation: cruzar 22s linear infinite !important; }
-  .rueda { animation: rodar 1.6s linear infinite !important; }
+  .illimani, .boleto-cabina, .carroceria { animation: none; }
+  .micro { animation-duration: 22s; } .rueda { animation-duration: 1.6s; }
+  .linea-tele li .cabina { animation-duration: 5s; }
 }

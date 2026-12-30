@@ -2,7 +2,7 @@ import ENCUENTROS from "@/datos/encuentros.json";
 import { MEETUP } from "@/datos/contenido";
 import { RECORRIDO } from "@/datos/recorrido";
 import { Estacion } from "./Estaciones";
-import { Cabina } from "./Pasajeros";
+import { Cabina, Cholita, Dev, Llamita } from "./Pasajeros";
 
 type P = [number, number];
 type Tramo = { x: number[]; y: number }; // columnas de las tres cabinas, en orden de bajada, y altura de la primera
@@ -46,7 +46,17 @@ const Cable = ({ t, k, clase }: { t: ReturnType<typeof trazar>; k: number; clase
   <svg className={`cable ${clase}`} viewBox={`0 0 ${t.ancho} ${t.alto}`} preserveAspectRatio="none" aria-hidden="true">
     <path d={t.d} className="retorno" transform={`translate(0 ${-9 * k})`} />
     {t.torres.map(([x, y]) => <Torre key={`${x}-${y}`} x={x} y={y} k={k} />)}
-    <path d={t.d} />
+    <path d={t.d} id={clase} />
+  </svg>
+);
+/** Cabinas pequeñas que viajan sin parar por el cable de retorno. Van en su propio SVG: el del cable lleva sombra y repintarla en cada cuadro es caro. */
+const Viajeras = ({ t, k, clase }: { t: ReturnType<typeof trazar>; k: number; clase: string }) => (
+  <svg className={`cable viajeras ${clase}`} viewBox={`0 0 ${t.ancho} ${t.alto}`} preserveAspectRatio="none" aria-hidden="true">
+    {[Cholita, Llamita, Dev, Cholita].map((Quien, i) => (
+      <g key={i}><animateMotion dur="80s" begin={`${i * -20 - 8}s`} repeatCount="indefinite"><mpath href={`#${clase}`} /></animateMotion>
+        <g transform={`translate(0 ${-9 * k}) scale(${0.36 * k})`}><path d="M0 0V50" stroke="#2a2740" strokeWidth="9" /><rect x="-56" y="48" width="112" height="112" rx="28" fill="#fff" /><rect x="-44" y="60" width="88" height="66" rx="16" fill="#bfe6ff" /><g transform="translate(0 66)"><Quien x={0} /></g><rect x="-56" y="126" width="112" height="34" rx="14" fill={["#ff5a1f", "#3ddc4a", "#ff4d9a", "#ffc61a"][i]} /></g>
+      </g>
+    ))}
   </svg>
 );
 
@@ -66,11 +76,13 @@ export function Vibora() {
       <div className="linea-tele">
         <Cable t={GRANDE} k={1} clase="de-grande" />
         <Cable t={CHICO} k={0.5} clase="de-chico" />
+        <Viajeras t={GRANDE} k={1} clase="de-grande" />
+        <Viajeras t={CHICO} k={0.62} clase="de-chico" />
         <ol>
           {RECORRIDO.map((p, i) => {
             const [x, y] = GRANDE.pos[i], [mx, my] = CHICO.pos[i];
             // --s: las cabinas crecen un poco al bajar, porque se acercan
-            const pos = { "--x": `${(x / GRANDE.ancho) * 100}%`, "--y": `${(y / GRANDE.alto) * 100}%`, "--mx": `${(mx / CHICO.ancho) * 100}%`, "--my": `${(my / CHICO.alto) * 100}%`, "--s": [0.92, 1, 1.12][i >> 2] } as React.CSSProperties;
+            const pos = { "--x": `${(x / GRANDE.ancho) * 100}%`, "--y": `${(y / GRANDE.alto) * 100}%`, "--mx": `${(mx / CHICO.ancho) * 100}%`, "--my": `${(my / CHICO.alto) * 100}%`, "--s": [0.92, 1, 1.12][i >> 2], "--d": `${(i % 5) * -0.9}s` } as React.CSSProperties;
             return p.tipo === "cabina" ? (
               <li key={p.id} style={pos}><a href={`${MEETUP}events/${p.id}/`}><Cabina n={i} tono={p.tono} foto={p.foto} /><span className="rotulo"><strong>{p.titulo}</strong><small>{p.cuando}</small></span></a></li>
             ) : (

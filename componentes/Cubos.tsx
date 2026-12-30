@@ -31,7 +31,7 @@ export function Cubos() {
     const mide = (primera = false) => {
       W = caja.clientWidth; H = caja.clientHeight; movil = W < 800;
       const base = movil ? 38 : Math.min(84, Math.max(58, W * 0.052));
-      for (const c of cs) { const t = base * c.d.t; c.r = t * 0.75; c.el.style.setProperty("--t", `${t}px`); if (primera || quieto) { c.x = casaX(c); c.y = quieto ? casaY(c) : casaY(c) - H * 0.5; } pinta(c); }
+      for (const c of cs) { const t = base * c.d.t; c.r = t * 0.75; c.el.style.setProperty("--t", `${t}px`); if (primera) { c.x = casaX(c); c.y = quieto ? casaY(c) : casaY(c) - H * 0.5; } pinta(c); }
     };
     mide(true);
     caja.dataset.listo = "";
@@ -48,16 +48,16 @@ export function Cubos() {
         camino += Math.hypot(x - ax, y - ay);
         c.vx = c.vx * 0.5 + ((x - ax) / dt) * 0.5; c.vy = c.vy * 0.5 + ((y - ay) / dt) * 0.5;
         c.x = x + dx; c.y = y + dy; ax = x; ay = y; at = e.timeStamp;
-        if (quieto) pinta(c);
       };
-      const suelta = () => { if (!c.asido) return; c.asido = false; if (camino < 6) { c.giro += 90; c.vy -= 260; if (quieto) { c.ry += 90; pinta(c); } } const v = Math.hypot(c.vx, c.vy); if (v > 1800) { c.vx *= 1800 / v; c.vy *= 1800 / v; } };
+      const suelta = () => { if (!c.asido) return; c.asido = false; if (camino < 6) { c.giro += 90; c.vy -= 260; } const v = Math.hypot(c.vx, c.vy); if (v > 1800) { c.vx *= 1800 / v; c.vy *= 1800 / v; } };
       c.el.addEventListener("pointerdown", baja); c.el.addEventListener("pointermove", mueve); c.el.addEventListener("pointerup", suelta); c.el.addEventListener("pointercancel", suelta);
       quitar.push(() => { c.el.removeEventListener("pointerdown", baja); c.el.removeEventListener("pointermove", mueve); c.el.removeEventListener("pointerup", suelta); c.el.removeEventListener("pointercancel", suelta); });
     }
     const raster = (e: PointerEvent) => { if (e.pointerType !== "mouse") return; const r = caja.getBoundingClientRect(); raton.x = e.clientX - r.left; raton.y = e.clientY - r.top; };
     addEventListener("pointermove", raster, { passive: true });
 
-    const para = quieto ? () => {} : bucleVisible(caja, (dt, t) => {
+    const para = bucleVisible(caja, (dt, t) => {
+      if (quieto) { dt *= 0.5; t *= 0.5; }
       cs.forEach((c, i) => {
         if (!c.asido) {
           const hx = casaX(c) + Math.sin(t * 0.5 + i * 1.7) * 12, hy = casaY(c) + Math.sin(t * 0.8 + i * 2.3) * 16;
