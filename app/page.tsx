@@ -8,7 +8,7 @@ import { LIDERES } from "@/datos/personas";
 import { SIMBOLOS } from "@/datos/simbolos";
 import { Temas } from "@/componentes/Temas";
 import { Vibora } from "@/componentes/Vibora";
-import { COMUNIDAD, MEETUP, PARTICIPAR, PREGUNTAS, WHATSAPP, YOUTUBE } from "@/datos/contenido";
+import { COMUNIDAD, MEETUP, METRICAS, PARTICIPAR, PREGUNTAS, WHATSAPP, YOUTUBE } from "@/datos/contenido";
 
 export default function Inicio() {
   const datos = { "@context": "https://schema.org", "@type": "Organization", name: "AWS User Group La Paz", sameAs: [MEETUP, YOUTUBE], foundingDate: "2023-07-18", address: { "@type": "PostalAddress", addressLocality: "La Paz", addressCountry: "BO" } };
@@ -26,6 +26,7 @@ export default function Inicio() {
           </div>
         </section>
         <Micro />
+        <section className="metricas" aria-label="El grupo en cifras"><ul className="ancho">{METRICAS.map((m) => <li key={m.texto}><strong>{m.cifra}</strong> <span>{m.texto}</span></li>)}</ul></section>
 
         <section className="intro ancho" id="temas">
           <div className="intro-texto">

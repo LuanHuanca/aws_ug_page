@@ -90,6 +90,14 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
 .humo.dos { animation-delay: .4s; }
 @keyframes humear { 0% { opacity: .7; transform: scale(.4); } 100% { opacity: 0; transform: translate(-240%, -90%) scale(1.9); } }
 
+/* Métricas */
+.metricas { background: var(--negro); color: var(--blanco); }
+.metricas ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 3vw, 48px); padding-block: clamp(22px, 2.6vw, 38px); }
+.metricas li { display: flex; align-items: center; gap: 6px 18px; line-height: 1.25; } .metricas span { max-width: 13em; text-wrap: balance; }
+.metricas strong { font: 700 clamp(2rem, 4.6vw, 4rem)/1 var(--titular), sans-serif; font-stretch: 86%; letter-spacing: -.018em; color: var(--amarillo); }
+.metricas li:nth-child(2) strong { color: var(--rosa); } .metricas li:nth-child(3) strong { color: var(--verde); }
+@media (max-width: 860px) { .metricas li { flex-direction: column; align-items: flex-start; } .metricas span { font-size: .875rem; } }
+
 /* Temas */
 .intro { padding-block: var(--aire); }
 .intro .grande { margin-top: 12px; max-width: 42em; }

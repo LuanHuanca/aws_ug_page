@@ -7,6 +7,13 @@ export const WHATSAPP = "https://chat.whatsapp.com/CGW4VQS5gGnJjZlExjcGak";
 export const YOUTUBE = "https://www.youtube.com/@AWSUserGroupLaPaz";
 export const COMUNIDAD = { miembros: "1.164", desde: "julio de 2023" };
 
+// Redondeadas hacia abajo con datos de Meetup del 31 de diciembre de 2026: 1.169 miembros, 44 encuentros y 1.423 inscripciones (32 de promedio).
+export const METRICAS = [
+  { cifra: "+1.000", texto: "personas inscritas en Meetup" },
+  { cifra: "+30", texto: "inscripciones por encuentro, en promedio" },
+  { cifra: "+40", texto: "encuentros desde 2023" },
+];
+
 export type Linea = { id: string; linea: string; tema: string; tono: string; simbolo: Simbolo; texto: string; charla?: { titulo: string; persona?: string; id: string } };
 export const LINEAS: Linea[] = [
   { id: "roja", linea: "Línea Roja", tema: "Arquitectura", tono: "#ff4238", simbolo: "chakana", texto: "Cómo diseñar infraestructura que escale, siga disponible y no cueste una fortuna.", charla: { titulo: "AWS Architecture Challenge", id: "317893739", persona: "Juan Jose Miranda" } },
