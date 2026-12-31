@@ -14,10 +14,11 @@ NEXT_PUBLIC_SITE_URL=https://tu-dominio npm run build      # genera /out
 
 ## Qué editar
 
+- `componentes/Marco.tsx`: menú y pie. El menú enlaza solo páginas, no secciones del inicio. `public/personas/` redirige la dirección antigua a `/speakers/`.
 - `datos/contenido.ts`: enlaces, temas, formas de participar y preguntas.
 - `datos/recorrido.ts`: cabinas y paradas del teleférico. La ventana de cada cabina muestra `public/img/cabinas/*.webp` (256 × 224, recorte del afiche). El dibujo de cada parada está en `componentes/Estaciones.tsx`.
 - `datos/encuentros.json`: tarjetas de `/encuentros/`. Con `"afiche": true` se usa `public/img/encuentros/<id>.webp` (640 × 360); sin él, la tarjeta muestra símbolos de la marca.
-- `datos/personas.ts`: líderes y speakers de `/personas/`, con cargos y charlas según Meetup. La foto va en `public/img/personas/<id>.webp` (256 × 256, recorte del afiche o del perfil de Meetup); con `sinFoto: true`, la tarjeta muestra un símbolo.
+- `datos/personas.ts`: líderes (en el inicio) y speakers (en `/speakers/`), con cargos y charlas según Meetup. La foto va en `public/img/personas/<id>.webp` (256 × 256, recorte del afiche o del perfil de Meetup); con `sinFoto: true`, la tarjeta muestra un símbolo.
 - Movimiento: con «reducir movimiento» activado en el dispositivo, los adornos siguen animados pero más lentos (final de `app/globals.css` y `componentes/Cubos.tsx`).
 - `datos/simbolos.ts`: colores e iconos propios.
 - `app/globals.css`: estilos.

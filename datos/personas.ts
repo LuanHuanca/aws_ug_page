@@ -1,4 +1,4 @@
-// Líderes y speakers del grupo. Nombres, cargos y charlas: tal como el grupo los anunció en Meetup (consultado el 30 de diciembre de 2026).
+// Líderes (se muestran en el inicio) y speakers (en /speakers/). Nombres, cargos y charlas: tal como el grupo los anunció en Meetup (consultado el 30 de diciembre de 2026).
 // foto: public/img/personas/<id>.webp (256 × 256). Sin foto, la tarjeta muestra un símbolo de la marca.
 export type Persona = { id: string; nombre: string; cargo?: string; texto?: string; sinFoto?: true; charlas: [titulo: string, encuentro: string][] };
 

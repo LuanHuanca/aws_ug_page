@@ -2,7 +2,9 @@ import { Cubos } from "@/componentes/Cubos";
 import { Illimani } from "@/componentes/Illimani";
 import { Micro } from "@/componentes/Micro";
 import { Cabecera, Pie } from "@/componentes/Marco";
+import { TarjetaPersona } from "@/componentes/Persona";
 import { Tejido } from "@/componentes/Tejido";
+import { LIDERES } from "@/datos/personas";
 import { SIMBOLOS } from "@/datos/simbolos";
 import { Temas } from "@/componentes/Temas";
 import { Vibora } from "@/componentes/Vibora";
@@ -12,7 +14,7 @@ export default function Inicio() {
   const datos = { "@context": "https://schema.org", "@type": "Organization", name: "AWS User Group La Paz", sameAs: [MEETUP, YOUTUBE], foundingDate: "2023-07-18", address: { "@type": "PostalAddress", addressLocality: "La Paz", addressCountry: "BO" } };
   return (
     <>
-      <Cabecera />
+      <Cabecera actual="/" />
       <main id="contenido">
         <section className="portada" id="inicio">
           <Illimani />
@@ -20,7 +22,7 @@ export default function Inicio() {
           <div className="portada-texto">
             <h1>Aquí la nube queda más cerca.</h1>
             <p className="grande">Somos la comunidad de AWS en La Paz, Bolivia. Nos juntamos a aprender, mostrar lo que hacemos y tomar café con marraqueta.</p>
-            <div className="acciones"><a className="boton claro" href={MEETUP}>Únete en Meetup</a><a className="boton hueco" href={WHATSAPP}>Únete al WhatsApp</a></div>
+            <div className="acciones"><a className="boton claro" href={MEETUP}>Meetup</a><a className="boton hueco" href={WHATSAPP}>WhatsApp</a></div>
           </div>
         </section>
         <Micro />
@@ -35,10 +37,14 @@ export default function Inicio() {
 
         <Vibora />
 
+        <section className="lideres" id="lideres">
+          <div className="ancho personas"><h2>Quienes lideran el grupo</h2><ul>{LIDERES.map((p, i) => <TarjetaPersona key={p.id} p={p} i={i} breve />)}</ul></div>
+        </section>
+
         <section className="participa" id="participa">
           <h2>Esto lo construimos entre todos</h2>
           {PARTICIPAR.map((p) => <div key={p.titulo} className={`pieza ${p.color}`}><svg viewBox="0 0 100 100" aria-hidden="true"><path d={SIMBOLOS[p.simbolo]} fillRule="evenodd" /></svg><div><h3>{p.titulo}</h3><p>{p.texto}</p></div></div>)}
-          <p className="participa-pie">Conoce a <a href="/personas/">quienes lideran y dan charlas</a>. ¿Tienes una idea o un lugar? Cuéntanos en el <a href={WHATSAPP}>grupo de WhatsApp</a> o por <a href={MEETUP}>Meetup</a>.</p>
+          <p className="participa-pie">Conoce a <a href="/speakers/">quienes ya dieron charlas</a>. ¿Tienes una idea o un lugar? Cuéntanos en el <a href={WHATSAPP}>grupo de WhatsApp</a> o por <a href={MEETUP}>Meetup</a>.</p>
         </section>
 
         <section className="preguntas ancho" id="preguntas">

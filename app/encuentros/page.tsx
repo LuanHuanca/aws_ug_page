@@ -11,7 +11,7 @@ export const metadata: Metadata = { title, description, alternates: { canonical:
 export default function Encuentros() {
   return (
     <>
-      <Cabecera />
+      <Cabecera actual="/encuentros/" />
       <main id="contenido" className="pagina-encuentros">
         <section className="encuentros-portada">
           <div className="ancho">
