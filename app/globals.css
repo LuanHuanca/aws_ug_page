@@ -179,8 +179,8 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
 .lideres-cable { stroke: var(--blanco); stroke-width: 2.5; }
 .lideres-cabina { fill: var(--blanco); stroke: var(--negro); stroke-width: 1.5; animation: lideres-viaje 16s linear infinite; } .lideres-cabina + .lideres-cabina { animation-delay: -8s; }
 @keyframes lideres-viaje { from { transform: translate(0, 92px); opacity: 0; } 6%, 94% { opacity: 1; } to { transform: translate(796px, 32px); opacity: 0; } }
-.lideres .ancho > ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; gap: 24px; margin-top: 28px; padding: 0 8px 8px 0; }
-.lideres .ancho > ul > li { position: relative; min-height: 100%; background: var(--negro); border: 2px solid var(--blanco); box-shadow: 8px 8px 0 var(--tono); transition: transform .35s var(--salida); }
+.lideres .ancho > div > ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: start; gap: 24px; margin-top: 28px; padding: 0 8px 8px 0; }
+.lideres .ancho > div > ul > li { position: relative; min-height: 100%; background: var(--negro); border: 2px solid var(--blanco); box-shadow: 8px 8px 0 var(--tono); transition: transform .35s var(--salida); }
 .lider-foto { position: relative; display: grid; place-items: center; padding: 20px 0 12px; border-bottom: 2px solid var(--blanco); background: var(--tono); overflow: hidden; }
 .lider-foto img { position: relative; width: 86%; max-width: 208px; height: auto; aspect-ratio: 1; border: 4px solid var(--blanco); border-radius: 50%; object-fit: cover; } .lider-foto svg { position: absolute; top: -6%; right: -16%; width: 78%; fill: var(--blanco); opacity: .28; }
 .lider-foto span { position: absolute; z-index: 1; top: 0; left: 0; padding: 6px 9px; background: var(--negro); color: var(--tono); font: 700 .75rem/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
@@ -188,17 +188,21 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
 .lideres summary { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 14px 10px; font: 600 .8125rem/24px var(--mono); text-transform: uppercase; cursor: pointer; list-style: none; } .lideres summary:focus-visible { outline-offset: -6px; }
 .lideres summary::-webkit-details-marker { display: none; } .lideres summary span::before { content: "Ver perfil"; } .lideres [open] summary span::before { content: "Cerrar"; }
 .lideres summary svg { width: 24px; fill: none; stroke: var(--tono); stroke-width: 2.6; transition: transform .35s var(--salida); } .lideres [open] summary svg { transform: rotate(-90deg); }
-.lideres .ancho > ul:has([open]) > li { min-height: 0; } .lideres li:has([open]) > :is(.lider-foto, .lider-texto) { display: none; }
+.lideres .ancho > div > ul:has([open]) > li { min-height: 0; } .lideres li:has([open]) > :is(.lider-foto, .lider-texto) { display: none; }
 .lider-perfil { position: relative; z-index: 1; margin-bottom: 44px; padding: 14px 14px 4px; background: var(--negro); border-top: 8px solid var(--tono); font-size: .9375rem; line-height: 1.4; animation: lider-abre .35s var(--salida); }
 .lider-perfil strong { font: 700 1.25rem/1.12 var(--titular), sans-serif; font-stretch: 86%; } .lider-perfil p { margin-top: 6px; } .lider-perfil b { display: block; margin-top: 12px; color: var(--tono); }
 .lider-perfil li a { display: block; padding: 6px 0; } .lider-perfil a:hover { text-decoration-color: var(--tono); text-decoration-thickness: 3px; }
 .lider-redes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } .lider-redes a { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 650; } .lider-redes svg { width: 22px; fill: currentColor; }
 @keyframes lider-abre { from { opacity: 0; transform: translateY(12px); } }
-@media (hover: hover) { .lideres .ancho > ul > li:hover { transform: translate(-3px, -3px); } }
-/* En pantallas menores, de tres en tres y de dos en dos, con la última fila centrada; el perfil abierto ocupa todo el ancho */
-@media (max-width: 1099px) { .lideres .ancho > ul { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: dense; } .lideres .ancho > ul > li { grid-column: span 2; } .lideres .ancho > ul > li:nth-child(4) { grid-column: 2 / span 2; } .lideres .ancho > ul > li:has([open]) { grid-column: 1 / -1; } }
-@media (max-width: 640px) { .lideres .ancho > ul { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px 16px; } .lideres .ancho > ul > li:nth-child(4) { grid-column: span 2; } .lideres .ancho > ul > li:last-child { grid-column: 2 / span 2; } .lideres .ancho > ul > li:has([open]) { grid-column: 1 / -1; } .lider-texto { min-height: 0; padding: 10px 10px 44px; } .lider-texto h3 { font-size: 1.125rem; } .lideres summary { padding: 0 10px 8px; } }
-@media (max-width: 350px) { .lider-texto { padding-inline: 8px; } .lider-texto h3 { font-size: .9375rem; } .lider-texto p { font-size: .6875rem; } .lideres summary { padding-inline: 8px; font-size: .75rem; } }
+@media (hover: hover) { .lideres .ancho > div > ul > li:hover { transform: translate(-3px, -3px); } }
+.puntos { display: none; }
+/* En pantallas menores, carrusel: se asoma la tarjeta siguiente para que se note que hay más */
+@media (max-width: 1099px) {
+  .lideres .ancho > div > ul { position: relative; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(74vw, 280px); margin: 20px calc(var(--margen) * -1) 0; padding: 6px calc(var(--margen) + 8px) 12px var(--margen); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--margen); scrollbar-width: none; }
+  .lideres .ancho > div > ul::-webkit-scrollbar { display: none; } .lideres .ancho > div > ul > li { scroll-snap-align: start; } .lider-texto { min-height: 124px; }
+  .puntos { display: flex; justify-content: center; margin-top: 8px; } .puntos button { display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer; }
+  .puntos button::before { content: ""; width: 12px; height: 12px; background: #ffffff59; transition: width .3s var(--salida), background-color .3s; } .puntos [aria-current]::before { width: 32px; background: var(--tono); }
+}
 @media (max-width: 860px) { .lideres-titulo { grid-template-columns: minmax(0, 1fr); } .lideres-titulo svg { order: -1; } }
 
 /* Participa */

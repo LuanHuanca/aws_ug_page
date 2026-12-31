@@ -1,3 +1,4 @@
+import { Carrusel } from "@/componentes/Carrusel";
 import { MEETUP } from "@/datos/contenido";
 import { LIDERES } from "@/datos/personas";
 import { COLORES, SIMBOLOS, type Simbolo } from "@/datos/simbolos";
@@ -27,7 +28,7 @@ export const Lideres = () => (
           <g className="lideres-cabina"><Cabina /></g><g className="lideres-cabina"><Cabina /></g>
         </svg>
       </div>
-      <ul>{LIDERES.map((p, i) => (
+      <Carrusel nombres={LIDERES.map((p) => p.nombre)} tonos={TONOS}>{LIDERES.map((p, i) => (
         <li key={p.id} style={{ "--tono": TONOS[i % TONOS.length] } as React.CSSProperties}>
           <div className="lider-foto"><span>Líder {String(i + 1).padStart(2, "0")}</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d={SIMBOLOS[FONDOS[i % FONDOS.length]]} fillRule="evenodd" /></svg><img src={`/img/retratos/${p.id}.webp`} alt={`Foto de ${p.nombre}`} width={440} height={440} loading="lazy" decoding="async" /></div>
           <div className="lider-texto">
@@ -45,7 +46,7 @@ export const Lideres = () => (
             </div>
           </details>
         </li>
-      ))}</ul>
+      ))}</Carrusel>
     </div>
   </section>
 );
