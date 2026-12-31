@@ -111,7 +111,7 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
 .ciudad img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
 .vibora-titulo { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 18px 40px; padding-top: clamp(48px, 5vw, 76px); }
 .vibora-titulo .grande { margin-top: 10px; }
-.linea-tele { position: relative; width: min(100%, 1440px); aspect-ratio: 1440 / 1440; margin: 0 auto; }
+.linea-tele { position: relative; width: min(100%, 1440px); aspect-ratio: 1440 / 1700; margin: 0 auto; }
 .cable { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .cable { filter: drop-shadow(0 3px 2px #0c061acc); } .cable > path { fill: none; stroke: #f6f1ff; stroke-width: 3.4; } .cable > .retorno { stroke-width: 1.8; opacity: .6; }
 .de-chico { display: none; }
@@ -196,7 +196,7 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
 .pie p { font-weight: 600; } .pie svg { display: inline-block; width: 1.05em; height: auto; margin-left: 3px; vertical-align: -.12em; fill: var(--naranja); }
 .pie nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; } .pie nav a { padding: 10px 0; font-size: .9375rem; text-decoration: none; } .pie nav a:hover { text-decoration: underline; }
 
-@media (max-width: 1100px) { .linea-tele { aspect-ratio: 1440 / 1900; } .linea-tele li { width: 16%; margin-left: -8%; } .linea-tele .cabina { width: calc(62% * var(--s)); } .rotulo { padding: 5px 7px; } .rotulo strong { font-size: .8125rem; white-space: normal; text-wrap: balance; } .rotulo small { font-size: .75rem; } .estacion .rotulo img { width: 26px; height: 26px; } }
+@media (max-width: 1100px) { .linea-tele { aspect-ratio: 1440 / 2243; } .linea-tele li { width: 16%; margin-left: -8%; } .linea-tele .cabina { width: calc(62% * var(--s)); } .rotulo { padding: 5px 7px; } .rotulo strong { font-size: .8125rem; white-space: normal; text-wrap: balance; } .rotulo small { font-size: .75rem; } .estacion .rotulo img { width: 26px; height: 26px; } }
 @media (min-width: 861px) and (max-width: 1240px) { .portada .grande { max-width: 21em; } .illimani img { width: 58%; } }
 @media (max-width: 1000px) { .participa { grid-template-columns: 1fr 1fr; } .temas { grid-template-columns: 1fr; } .lineas { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 860px) {
@@ -209,7 +209,7 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
   .preguntas { grid-template-columns: 1fr; }
   .lineas button { gap: 10px; min-height: 50px; padding-right: 8px; font-size: .9375rem; } .lineas .bloque { width: 50px; height: 50px; }
   .boleto { grid-template-columns: 104px minmax(0, 1fr); padding: 0 18px; min-height: 330px; } .boleto-texto { padding: 64px 0 22px; }
-  .linea-tele { width: min(100%, 480px); aspect-ratio: 360 / 1620; }
+  .linea-tele { width: min(100%, 480px); aspect-ratio: 360 / 1840; }
   .vibora { background: linear-gradient(#251a4a, #5a3f8c 14%, #c0729f 27%, #3a2146 32%); }
   .de-chico { display: block; } .de-grande { display: none; } .cable > path { stroke-width: 2.6; } .cable > .retorno { stroke-width: 1.3; }
   .linea-tele li { left: var(--mx); top: var(--my); width: 32%; margin-left: -16%; }
@@ -223,7 +223,7 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
   .acciones { gap: 8px; } .acciones .boton { flex: 1 1 auto; justify-content: center; padding: 0 12px; font-size: .9375rem; }
   .pie { flex-direction: column; gap: 2px; padding-block: 18px 14px; } .pie nav { gap: 0 20px; }
   .participa { grid-template-columns: 1fr; } .pieza { min-height: 0; flex-direction: row-reverse; justify-content: flex-end; gap: 20px; } .pieza svg { flex: none; width: 64px; height: 64px; } }
-@media (max-width: 350px) { .lineas { grid-template-columns: 1fr; } .boleto { grid-template-columns: 76px minmax(0, 1fr); padding: 0 16px; } .boleto h3 { font-size: 1.5rem; } .pie nav { gap: 0 12px; } .pie nav a { font-size: .875rem; } .linea-tele { aspect-ratio: 360 / 1840; } .linea-tele small { white-space: nowrap; letter-spacing: -.02em; } .cabecera { gap: 8px; } .cabecera .boton { padding: 0 14px; } .logo { gap: 10px; } }
+@media (max-width: 350px) { .lineas { grid-template-columns: 1fr; } .boleto { grid-template-columns: 76px minmax(0, 1fr); padding: 0 16px; } .boleto h3 { font-size: 1.5rem; } .pie nav { gap: 0 12px; } .pie nav a { font-size: .875rem; } .linea-tele { aspect-ratio: 360 / 2090; } .linea-tele small { white-space: nowrap; letter-spacing: -.02em; } .cabecera { gap: 8px; } .cabecera .boton { padding: 0 14px; } .logo { gap: 10px; } }
 /* Con «reducir movimiento» se quitan los desplazamientos grandes y lo demás va más lento. Los adornos siguen vivos por decisión del grupo. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

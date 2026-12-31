@@ -20,19 +20,19 @@ function trazar({ ancho, alto, tramos, caida, onda, antes, despues, giro, parada
     const c = s.x[0] - (s.x[1] - s.x[0]) * antes, g = giro * caida * 0.6;
     d += `C${n(b + m * giro)} ${n(y(t, b) + g)} ${n(c + m * giro)} ${n(y(s, c) - g)} ${n(c)} ${n(y(s, c))}L`;
   });
-  const pos: P[] = RECORRIDO.map((_, i) => { const t = tramos[i >> 2], c = i % 4; return c === 3 ? paradas[i >> 2] : [t.x[c], y(t, t.x[c])]; });
+  const pos: P[] = RECORRIDO.map((_, i) => { if (i === 12) return paradas[3]; const t = tramos[i >> 2], c = i % 4; return c === 3 ? paradas[i >> 2] : [t.x[c], y(t, t.x[c])]; });
   const torres = tramos.flatMap((t) => [0, 1].map((c): P => { const x = (t.x[c] + t.x[c + 1]) / 2; return [x, y(t, x)]; }));
   return { d, pos, torres, ancho, alto };
 }
 const GRANDE = trazar({
-  ancho: 1440, alto: 1440, caida: 0.255, onda: 12, antes: 0.5, despues: 1.5, giro: 150,
+  ancho: 1440, alto: 1700, caida: 0.255, onda: 12, antes: 0.5, despues: 1.5, giro: 150,
   tramos: [{ x: [250, 500, 750], y: 388 }, { x: [1040, 805, 570], y: 697 }, { x: [420, 685, 950], y: 1034 }],
-  paradas: [[1280, 566], [130, 872], [1290, 1196]], final: 1.02,
+  paradas: [[1280, 566], [130, 872], [1290, 1196], [720, 1500]], final: 1.02, fin: (x, y) => `C${x + 190} ${y + 50} ${x + 170} ${y + 170} ${x - 60} ${y + 205}Q${x - 260} ${y + 235} 760 1560`,
 });
 const CHICO = trazar({
-  ancho: 360, alto: 1620, caida: 0.525, onda: 7, antes: 0, despues: 0, giro: 80,
+  ancho: 360, alto: 1840, caida: 0.525, onda: 7, antes: 0, despues: 0, giro: 80,
   tramos: [{ x: [62, 180, 298], y: 335 }, { x: [298, 180, 62], y: 760 }, { x: [62, 180, 298], y: 1185 }],
-  paradas: [[258, 636], [102, 1056], [258, 1486]], final: 0, fin: (x, y) => `C${x + 78} ${y + 40} ${x + 78} ${y + 150} 306 ${y + 206}`,
+  paradas: [[258, 636], [102, 1056], [258, 1486], [104, 1690]], final: 0, fin: (x, y) => `C${x + 78} ${y + 40} ${x + 78} ${y + 150} 306 ${y + 206}C306 ${y + 370} 210 ${y + 340} 120 1735`,
 });
 
 /** Torre con su travesaño y poleas, plantada entre las casas. */
@@ -70,7 +70,7 @@ export function Vibora() {
         <img src="/img/recorrido-1200.webp" srcSet="/img/recorrido-1200.webp 1200w, /img/recorrido-2000.webp 2000w" sizes="100vw" width={2400} height={2400} alt="Ilustración de La Paz al atardecer: casas de colores en la ladera y el Illimani nevado al fondo" loading="lazy" decoding="async" />
       </picture>
       <div className="ancho vibora-titulo">
-        <div><h2>Nuestro recorrido</h2><p className="grande">Cada cabina es un encuentro del grupo. Cada parada, la comunidad de una universidad.</p></div>
+        <div><h2>Nuestro recorrido</h2><p className="grande">Cada cabina es un encuentro del grupo. Cada parada, una comunidad hermana: las universidades y AWS Girls Bolivia.</p></div>
         <a className="boton claro" href="/encuentros/">Ver los {ENCUENTROS.length} encuentros</a>
       </div>
       <div className="linea-tele">

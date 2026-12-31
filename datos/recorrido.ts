@@ -1,7 +1,7 @@
-// Recorrido del teleférico, en orden: 9 cabinas (encuentros del grupo) y 3 paradas (grupos universitarios).
+// Recorrido del teleférico, en orden: 9 cabinas (encuentros del grupo), 3 paradas (grupos universitarios) y la parada final de AWS Girls Bolivia.
 export type Parte =
   | { tipo: "cabina"; id: string; titulo: string; cuando: string; foto: string; tono: string }
-  | { tipo: "parada"; sigla: "UMSA" | "UCB" | "UPB"; nombre: string; logo: string; url: string };
+  | { tipo: "parada"; sigla: "UMSA" | "UCB" | "UPB" | "AWS Girls"; nombre: string; logo: string; url: string };
 
 const sbg = (s: string) => `https://www.meetup.com/aws-sbg-at-${s}/`;
 export const RECORRIDO: Parte[] = [
@@ -17,4 +17,5 @@ export const RECORRIDO: Parte[] = [
   { tipo: "cabina", id: "316053059", titulo: "Community Day", cuando: "Agosto 2026", foto: "/img/cabinas/316053059.webp", tono: "#3ddc4a" },
   { tipo: "cabina", id: "317060565", titulo: "Café con marraqueta", cuando: "Octubre 2026", foto: "/img/cabinas/317060565.webp", tono: "#ff4238" },
   { tipo: "parada", sigla: "UPB", nombre: "Universidad Privada Boliviana", logo: "/img/grupos/upb.webp", url: sbg("bolivian-private-university-campus-fernando") },
+  { tipo: "parada", sigla: "AWS Girls", nombre: "AWS Girls Bolivia", logo: "/img/grupos/girls.webp", url: "https://www.meetup.com/aws-girls-bolivia/" },
 ];

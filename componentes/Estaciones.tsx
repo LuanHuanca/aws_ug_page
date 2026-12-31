@@ -28,7 +28,17 @@ const Upb = () => (
     <path className="silueta fuerte" d="M52 130Q126 118 196 130L204 162Q126 152 44 162Z" /><g transform="translate(80 143)"><circle r="10" /><path className="ventana" d="M-6 3Q-5-6 4-5Q-1-3 0 2Q3 2 6-3Q6 6-3 6Q-2 3 0 0" /></g><text x="98" y="153" fontSize="27" fontWeight="800">UPB</text>
   </>
 );
-const DIBUJO = { UMSA: Umsa, UCB: Ucb, UPB: Upb };
+/** Estación de teleférico de AWS Girls Bolivia: techo curvo, andén y la corona de Cloud Queens. */
+const Girls = () => (
+  <>
+    <path className="silueta" d="M22 160V78H218V160Z" /><path d="M70 122V160M170 122V160M22 122H218M96 160V130H144V160M120 130V160" />
+    <path className="ventana" d={rejilla(32, 130, 2, 1, 18, 1, 12, 20) + rejilla(178, 130, 2, 1, 18, 1, 12, 20)} />
+    <path className="silueta fuerte" d="M4 80Q120 18 236 80V90H4Z" /><path d="M30 80Q120 36 210 80" />
+    <path className="ventana" d="M98 36L94 8L108 20L120 2L132 20L146 8L142 36Z" />
+    <path className="silueta fuerte" d="M34 90H206V120H34Z" /><text x="120" y="112" textAnchor="middle" fontSize="20" fontWeight="800" textLength="150" lengthAdjust="spacingAndGlyphs">AWS GIRLS</text>
+  </>
+);
+const DIBUJO = { UMSA: Umsa, UCB: Ucb, UPB: Upb, "AWS Girls": Girls };
 export function Estacion({ sigla }: { sigla: keyof typeof DIBUJO }) {
   const D = DIBUJO[sigla];
   return <svg className="edificio" viewBox="-2 0 244 164" aria-hidden="true"><D /></svg>;
