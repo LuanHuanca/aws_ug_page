@@ -25,7 +25,7 @@ export default function Inicio() {
           </div>
         </section>
         <Micro />
-        <section className="metricas" aria-label="El grupo en cifras"><ul className="ancho">{METRICAS.map((m) => <li key={m.texto}><strong>{m.cifra}</strong> <span>{m.texto}</span></li>)}</ul></section>
+        <section className="metricas" aria-label="El grupo en cifras"><ul className="ancho">{METRICAS.map((m) => <li key={m.texto} style={{ background: `var(--${m.color})` }}><svg viewBox="0 0 100 100" aria-hidden="true"><path d={SIMBOLOS[m.simbolo]} fillRule="evenodd" /></svg><strong>{m.cifra}</strong> <span>{m.texto}</span></li>)}</ul></section>
 
         <section className="intro ancho" id="temas">
           <div className="intro-texto">

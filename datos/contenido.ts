@@ -8,10 +8,10 @@ export const YOUTUBE = "https://www.youtube.com/@AWSUserGroupLaPaz";
 export const COMUNIDAD = { miembros: "1.164", desde: "julio de 2023" };
 
 // Redondeadas hacia abajo con datos de Meetup del 31 de diciembre de 2026: 1.169 miembros, 44 encuentros y 1.423 inscripciones (32 de promedio).
-export const METRICAS = [
-  { cifra: "+1.000", texto: "personas inscritas en Meetup" },
-  { cifra: "+30", texto: "inscripciones por encuentro, en promedio" },
-  { cifra: "+40", texto: "encuentros desde 2023" },
+export const METRICAS: { cifra: string; texto: string; color: string; simbolo: Simbolo }[] = [
+  { cifra: "+1.000", texto: "inscritos en Meetup", color: "amarillo", simbolo: "sombrero" },
+  { cifra: "+30", texto: "inscritos por encuentro, en promedio", color: "rosa", simbolo: "taza" },
+  { cifra: "+40", texto: "encuentros desde 2023", color: "verde", simbolo: "cabina" },
 ];
 
 export type Linea = { id: string; linea: string; tema: string; tono: string; simbolo: Simbolo; texto: string; charla?: { titulo: string; persona?: string; id: string } };

@@ -15,7 +15,7 @@ const REDES = {
 
 const Cabina = () => <path d="M-1.5 -2H1.5V13H9a6 6 0 0 1 6 6V32a6 6 0 0 1-6 6H-9a6 6 0 0 1-6-6V19a6 6 0 0 1 6-6H-1.5ZM-10 18V28H-2V18ZM2 18V28H10V18Z" fillRule="evenodd" />;
 
-/** Quienes lideran el grupo. «Ver perfil» abre su texto y sus charlas dentro de la misma tarjeta. */
+/** Quienes lideran el grupo. «Ver perfil» abre su texto y sus charlas dentro de la misma tarjeta; toda la tarjeta se puede tocar. */
 export const Lideres = () => (
   <section className="lideres" id="lideres">
     <div className="ancho">
@@ -29,11 +29,11 @@ export const Lideres = () => (
       </div>
       <ul>{LIDERES.map((p, i) => (
         <li key={p.id} style={{ "--tono": TONOS[i % TONOS.length] } as React.CSSProperties}>
-          <div className="lider-foto"><span>Líder {String(i + 1).padStart(2, "0")}</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d={SIMBOLOS[FONDOS[i % FONDOS.length]]} fillRule="evenodd" /></svg><img src={`/img/retratos/${p.id}.webp`} alt={`Foto de ${p.nombre}`} width={440} height={440} loading="lazy" decoding="async" /></div>
+          <div className="lider-foto"><svg viewBox="0 0 100 100" aria-hidden="true"><path d={SIMBOLOS[FONDOS[i % FONDOS.length]]} fillRule="evenodd" /></svg><img src={`/img/retratos/${p.id}.webp`} alt={`Foto de ${p.nombre}`} width={440} height={440} loading="lazy" decoding="async" /></div>
           <div className="lider-texto">
+            <small>Líder {String(i + 1).padStart(2, "0")}</small>
             <h3>{p.nombre}</h3>
             <p>{p.corto ?? p.cargo}</p>
-            {p.redes && <div className="lider-redes">{(["linkedin", "github"] as const).map((r) => p.redes?.[r] && <a key={r} href={p.redes[r]} aria-label={`${REDES[r][0]} de ${p.nombre}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={REDES[r][1]} /></svg></a>)}</div>}
           </div>
           <details name="lider">
             <summary aria-label={`Perfil de ${p.nombre}`}><span /><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12H20M13 5L20 12L13 19" /></svg></summary>
@@ -42,6 +42,7 @@ export const Lideres = () => (
               {p.cargo && <p>{p.cargo}</p>}
               {p.texto && <p>{p.texto}</p>}
               {p.charlas.length > 0 && <><b>Sus charlas</b><ul>{p.charlas.map(([t, id]) => <li key={t}><a href={`${MEETUP}events/${id}/`}>{t}</a></li>)}</ul></>}
+              {p.redes && <div className="lider-redes">{(["linkedin", "github"] as const).map((r) => p.redes?.[r] && <a key={r} href={p.redes[r]} aria-label={`${REDES[r][0]} de ${p.nombre}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={REDES[r][1]} /></svg>{REDES[r][0]}</a>)}</div>}
             </div>
           </details>
         </li>
