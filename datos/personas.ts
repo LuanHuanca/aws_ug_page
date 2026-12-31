@@ -1,13 +1,14 @@
 // Líderes (se muestran en el inicio) y speakers (en /speakers/). Nombres, cargos y charlas: tal como el grupo los anunció en Meetup (consultado el 30 de diciembre de 2026).
-// foto: public/img/personas/<id>.webp (256 × 256). Sin foto, la tarjeta muestra un símbolo de la marca.
-export type Persona = { id: string; nombre: string; cargo?: string; texto?: string; sinFoto?: true; charlas: [titulo: string, encuentro: string][] };
+// Líderes: la foto va en public/img/lideres/<id>.webp (580 × 504); «corto» es el cargo de la tarjeta y «redes» añade los botones (solo direcciones confirmadas).
+// Speakers: public/img/personas/<id>.webp (256 × 256). Sin foto, la tarjeta muestra un símbolo de la marca.
+export type Persona = { id: string; nombre: string; cargo?: string; corto?: string; texto?: string; redes?: { linkedin?: string; github?: string }; sinFoto?: true; charlas: [titulo: string, encuentro: string][] };
 
 export const LIDERES: Persona[] = [
   { id: "juan-jose-miranda", nombre: "Juan Jose Miranda", cargo: "AWS Community Builder", texto: "Organiza el grupo en Meetup y convierte la arquitectura en un juego de cartas.", charlas: [["AWS Architecture Challenge: el desafío de las cartas", "317893739"], ["Cloud Queens, módulos 11 a 13", "314499605"]] },
-  { id: "sergio-guillen", nombre: "Sergio Guillen Mantilla", cargo: "DevOps Engineer en Cloudreams", texto: "Habla de Kubernetes, serverless y proyectos open source como DonkeyVPN.", charlas: [["Aprende a proteger tu cluster EKS... atacándolo", "317060565"], ["Lambda + Golang: tu primera función serverless", "313791742"], ["DonkeyVPN: de una misión de GTA a un proyecto open source", "311577103"], ["AWS para Frontend Developers", "302422652"]] },
-  { id: "sara-salazar", nombre: "Sara Salazar", cargo: "AI Engineer y líder de AWS Girls", texto: "Acompaña a quienes dan sus primeros pasos en la nube con Cloud Queens.", charlas: [["Cloud Queens: AWS Cloud Foundations", "314295852"]] },
-  { id: "rodolfo-catunta", nombre: "Rodolfo Catunta", cargo: "Backend Software Developer en CodeRoad", texto: "Comparte cómo desarrollar software a partir de especificaciones.", charlas: [["Spec Driven Development con Kiro", "317060565"]] },
-  { id: "oscar-campohermoso", nombre: "Oscar Campohermoso Berdeja", texto: "Forma parte del equipo que lidera el grupo y organiza sus encuentros.", charlas: [] },
+  { id: "sergio-guillen", nombre: "Sergio Guillen Mantilla", cargo: "DevOps Engineer en Cloudreams", corto: "DevOps Engineer", redes: { github: "https://github.com/donkeysharp" }, texto: "Habla de Kubernetes, serverless y proyectos open source como DonkeyVPN.", charlas: [["Aprende a proteger tu cluster EKS... atacándolo", "317060565"], ["Lambda + Golang: tu primera función serverless", "313791742"], ["DonkeyVPN: de una misión de GTA a un proyecto open source", "311577103"], ["AWS para Frontend Developers", "302422652"]] },
+  { id: "sara-salazar", nombre: "Sara Salazar", cargo: "AI Engineer y líder de AWS Girls", corto: "AI Engineer", texto: "Acompaña a quienes dan sus primeros pasos en la nube con Cloud Queens.", charlas: [["Cloud Queens: AWS Cloud Foundations", "314295852"]] },
+  { id: "rodolfo-catunta", nombre: "Rodolfo Catunta", cargo: "Backend Software Developer en CodeRoad", corto: "Backend Developer", texto: "Comparte cómo desarrollar software a partir de especificaciones.", charlas: [["Spec Driven Development con Kiro", "317060565"]] },
+  { id: "oscar-campohermoso", nombre: "Oscar Campohermoso Berdeja", cargo: "Organizador", texto: "Forma parte del equipo que lidera el grupo y organiza sus encuentros.", charlas: [] },
 ];
 
 /** Del encuentro más reciente al más antiguo. */

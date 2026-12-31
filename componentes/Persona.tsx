@@ -5,8 +5,8 @@ import { COLORES, SIMBOLOS, type Simbolo } from "@/datos/simbolos";
 const TONOS = [COLORES.naranja, COLORES.amarillo, COLORES.rosa, COLORES.verde, "#5b9bff", COLORES.violeta];
 const FIGURAS = Object.keys(SIMBOLOS) as Simbolo[];
 
-/** Tarjeta de una persona. `breve` muestra solo quién es; sin él, también enlaza sus charlas. */
-export const TarjetaPersona = ({ p, i, breve }: { p: Persona; i: number; breve?: boolean }) => (
+/** Tarjeta de speaker, con enlaces a sus charlas. */
+export const TarjetaPersona = ({ p, i }: { p: Persona; i: number }) => (
   <li style={{ "--tono": TONOS[i % TONOS.length] } as React.CSSProperties}>
     <div className="persona-foto">
       {p.sinFoto ? <svg viewBox="0 0 100 100" aria-hidden="true"><path d={SIMBOLOS[FIGURAS[(i * 5) % FIGURAS.length]]} fillRule="evenodd" /></svg>
@@ -16,7 +16,7 @@ export const TarjetaPersona = ({ p, i, breve }: { p: Persona; i: number; breve?:
       <h3>{p.nombre}</h3>
       {p.cargo && <p className="persona-cargo">{p.cargo}</p>}
       {p.texto && <p>{p.texto}</p>}
-      {!breve && p.charlas.length > 0 && <ul aria-label={`Charlas de ${p.nombre}`}>{p.charlas.map(([t, id]) => <li key={t}><a href={`${MEETUP}events/${id}/`}>{t}</a></li>)}</ul>}
+      {p.charlas.length > 0 && <ul aria-label={`Charlas de ${p.nombre}`}>{p.charlas.map(([t, id]) => <li key={t}><a href={`${MEETUP}events/${id}/`}>{t}</a></li>)}</ul>}
     </div>
   </li>
 );

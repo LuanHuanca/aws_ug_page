@@ -170,10 +170,34 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
 .persona-texto > .persona-cargo { font-size: .9375rem; font-weight: 600; color: var(--gris); }
 .persona-texto ul { display: grid; margin-top: 8px; } .persona-texto li a { display: block; padding: 5px 0; font-size: .9375rem; line-height: 1.35; }
 .persona-texto a:hover { text-decoration-color: var(--naranja); text-decoration-thickness: 3px; }
-/* Líderes en el inicio: fila de cinco en laptop, tarjetas apaisadas en pantallas menores */
-.lideres { padding-block: var(--aire); background: #edeaf4; } .lideres .personas { padding-top: 0; }
-@media (min-width: 700px) and (max-width: 1099px) { .lideres .personas > ul { grid-template-columns: 1fr 1fr; } .lideres .personas > ul > li:last-child { grid-column: 1 / -1; } }
-@media (min-width: 1100px) { .lideres .personas > ul { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; } .lideres .personas > ul > li { flex-direction: column; } .lideres .persona-foto { width: 128px; height: 128px; } }
+/* Líderes en el inicio: fila de cinco en laptop; en pantallas menores se deslizan de lado */
+.lideres { --mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; --raya: #ffffff12; padding-block: var(--aire); color: var(--blanco); background: linear-gradient(var(--raya) 1px, #0000 1px) 0 0 / 56px 56px, linear-gradient(90deg, var(--raya) 1px, #0000 1px) 0 0 / 56px 56px, var(--negro); overflow: hidden; }
+.lideres-titulo { display: grid; grid-template-columns: auto minmax(0, 620px); justify-content: space-between; align-items: end; gap: 24px 40px; }
+.lideres-titulo p { margin-bottom: 10px; padding-left: 12px; border-left: 6px solid var(--naranja); font-weight: 700; line-height: 1.2; }
+.lideres-titulo svg { width: 100%; height: auto; overflow: visible; }
+.lideres-cable { stroke: var(--blanco); stroke-width: 2.5; }
+.lideres-cabina { fill: var(--blanco); stroke: var(--negro); stroke-width: 1.5; animation: lideres-viaje 16s linear infinite; } .lideres-cabina + .lideres-cabina { animation-delay: -8s; }
+@keyframes lideres-viaje { from { transform: translate(0, 92px); opacity: 0; } 6%, 94% { opacity: 1; } to { transform: translate(796px, 32px); opacity: 0; } }
+.lideres .ancho > ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px; margin-top: 32px; padding: 0 10px 10px 0; }
+.lideres .ancho > ul > li { position: relative; display: flex; flex-direction: column; background: var(--negro); border: 2px solid var(--blanco); box-shadow: 10px 10px 0 var(--tono); transition: transform .35s var(--salida), box-shadow .35s var(--salida); }
+.lider-foto { position: relative; border-bottom: 2px solid var(--blanco); background: var(--tono); overflow: hidden; } .lider-foto img { width: 100%; height: auto; }
+.lider-foto span { position: absolute; top: 0; left: 0; padding: 7px 11px; background: var(--negro); color: var(--tono); font: 700 .8125rem/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.lider-texto { flex: 1; padding: 16px 16px 18px; } .lider-texto h3 { font-size: 1.4375rem; }
+.lider-texto p { margin-top: 8px; font: 500 .8125rem/1.4 var(--mono); text-transform: uppercase; }
+.lider-redes { display: flex; gap: 8px; margin-top: 12px; } .lider-redes a { display: grid; place-items: center; width: 44px; height: 44px; border: 1.5px solid; transition: background-color .2s, color .2s; } .lider-redes svg { width: 22px; fill: currentColor; } .lider-redes a:hover { background: var(--tono); color: var(--negro); }
+.lideres summary { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; height: 52px; margin: 0 16px; border-top: 1px solid #ffffff80; font: 600 .8125rem/1 var(--mono); text-transform: uppercase; cursor: pointer; list-style: none; }
+.lideres summary::-webkit-details-marker { display: none; } .lideres summary span::before { content: "Ver perfil"; } .lideres [open] summary span::before { content: "Cerrar"; }
+.lideres summary svg { width: 24px; fill: none; stroke: var(--tono); stroke-width: 2.6; transition: transform .35s var(--salida); } .lideres summary:hover svg { transform: translateX(4px); } .lideres [open] summary svg { transform: rotate(-90deg); }
+.lider-perfil { position: absolute; z-index: 1; inset: 0 0 52px; padding: 18px 16px; background: var(--negro); border-top: 8px solid var(--tono); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--tono) #0000; font-size: .9375rem; line-height: 1.4; animation: lider-abre .35s var(--salida); }
+.lider-perfil strong { font: 700 1.25rem/1.12 var(--titular), sans-serif; font-stretch: 86%; } .lider-perfil p { margin-top: 8px; } .lider-perfil b { display: block; margin-top: 14px; color: var(--tono); }
+.lider-perfil li a { display: block; padding: 6px 0; } .lider-perfil a:hover { text-decoration-color: var(--tono); text-decoration-thickness: 3px; }
+@keyframes lider-abre { from { opacity: 0; transform: translateY(16px); } }
+@media (hover: hover) { .lideres .ancho > ul > li:hover { transform: translate(-4px, -4px); box-shadow: 14px 14px 0 var(--tono); } }
+@media (max-width: 1240px) {
+  .lideres .ancho > ul { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(74vw, 290px); margin-inline: calc(var(--margen) * -1); padding: 6px var(--margen) 16px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--margen); scrollbar-color: var(--blanco) #0000; }
+  .lideres .ancho > ul > li { scroll-snap-align: start; }
+}
+@media (max-width: 860px) { .lideres-titulo { grid-template-columns: minmax(0, 1fr); } .lideres-titulo svg { order: -1; } }
 
 /* Participa */
 .participa { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--negro); color: var(--blanco); }
@@ -237,5 +261,5 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
   html { scroll-behavior: auto; }
   .illimani, .boleto-cabina, .carroceria { animation: none; }
   .micro { animation-duration: 22s; } .rueda, .bandera { animation-duration: 1.6s; }
-  .linea-tele li .cabina { animation-duration: 5s; }
+  .linea-tele li .cabina { animation-duration: 5s; } .lideres-cabina { animation-duration: 30s; } .lideres-cabina + .lideres-cabina { animation-delay: -15s; } .lider-perfil { animation: none; }
 }

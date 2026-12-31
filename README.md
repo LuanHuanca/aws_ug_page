@@ -18,7 +18,7 @@ NEXT_PUBLIC_SITE_URL=https://tu-dominio npm run build      # genera /out
 - `datos/contenido.ts`: enlaces, cifras del grupo (`METRICAS`, tomadas de Meetup; se actualizan a mano), temas, formas de participar y preguntas.
 - `datos/recorrido.ts`: cabinas y paradas del teleférico. La ventana de cada cabina muestra `public/img/cabinas/*.webp` (256 × 224, recorte del afiche). El dibujo de cada parada está en `componentes/Estaciones.tsx`.
 - `datos/encuentros.json`: tarjetas de `/encuentros/`. Con `"afiche": true` se usa `public/img/encuentros/<id>.webp` (640 × 360); sin él, la tarjeta muestra símbolos de la marca.
-- `datos/personas.ts`: líderes (en el inicio) y speakers (en `/speakers/`), con cargos y charlas según Meetup. La foto va en `public/img/personas/<id>.webp` (256 × 256, recorte del afiche o del perfil de Meetup); con `sinFoto: true`, la tarjeta muestra un símbolo.
+- `datos/personas.ts`: líderes (en el inicio) y speakers (en `/speakers/`), con cargos y charlas según Meetup. La foto de cada líder va en `public/img/lideres/<id>.webp` (580 × 504, recorte del diseño aportado por el grupo) y sus botones de LinkedIn y GitHub salen de `redes`; la tarjeta está en `componentes/Lideres.tsx`. La foto de cada speaker va en `public/img/personas/<id>.webp` (256 × 256, recorte del afiche o del perfil de Meetup); con `sinFoto: true`, la tarjeta muestra un símbolo.
 - Movimiento: con «reducir movimiento» activado en el dispositivo, los adornos siguen animados pero más lentos (final de `app/globals.css` y `componentes/Cubos.tsx`).
 - `datos/simbolos.ts`: colores e iconos propios.
 - `app/globals.css`: estilos.

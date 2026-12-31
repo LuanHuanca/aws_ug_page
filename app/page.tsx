@@ -1,10 +1,9 @@
 import { Cubos } from "@/componentes/Cubos";
 import { Illimani } from "@/componentes/Illimani";
+import { Lideres } from "@/componentes/Lideres";
 import { Micro } from "@/componentes/Micro";
 import { Cabecera, Pie } from "@/componentes/Marco";
-import { TarjetaPersona } from "@/componentes/Persona";
 import { Tejido } from "@/componentes/Tejido";
-import { LIDERES } from "@/datos/personas";
 import { SIMBOLOS } from "@/datos/simbolos";
 import { Temas } from "@/componentes/Temas";
 import { Vibora } from "@/componentes/Vibora";
@@ -38,9 +37,7 @@ export default function Inicio() {
 
         <Vibora />
 
-        <section className="lideres" id="lideres">
-          <div className="ancho personas"><h2>Quienes lideran el grupo</h2><ul>{LIDERES.map((p, i) => <TarjetaPersona key={p.id} p={p} i={i} breve />)}</ul></div>
-        </section>
+        <Lideres />
 
         <section className="participa" id="participa">
           <h2>Esto lo construimos entre todos</h2>
