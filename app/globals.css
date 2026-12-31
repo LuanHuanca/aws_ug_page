@@ -73,17 +73,16 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
 .abajo { transform: rotateX(-90deg) translateZ(calc(var(--t) / 2)); }
 
 /* Micro */
-.calle { position: relative; height: clamp(104px, 10vw, 136px); background: linear-gradient(var(--amarillo) calc(100% - 26px), #26242e 0); overflow: hidden; }
+.calle { position: relative; height: clamp(130px, 12vw, 168px); background: linear-gradient(var(--amarillo) calc(100% - 26px), #26242e 0); overflow: hidden; }
 .calle::after { content: ""; position: absolute; inset: auto 0 9px; height: 3px; background: repeating-linear-gradient(90deg, #fff 0 28px, #0000 28px 56px); }
-.micro { position: absolute; z-index: 1; left: 0; bottom: 10px; width: clamp(196px, 18.5vw, 256px); animation: cruzar 9s linear infinite; will-change: transform; }
+.micro { position: absolute; z-index: 1; left: 0; bottom: 10px; width: clamp(220px, 20vw, 290px); animation: cruzar 9s linear infinite; will-change: transform; }
 .micro svg { width: 100%; }
-.micro text { font-family: var(--titular), sans-serif; }
 .carroceria { animation: bache .34s ease-in-out infinite alternate; }
 .rueda { animation: rodar .6s linear infinite; }
-.bandera { transform-origin: 720px 85px; animation: ondear .7s ease-in-out infinite alternate; }
+.bandera { transform-origin: 1488px 120px; animation: ondear .7s ease-in-out infinite alternate; }
 @keyframes ondear { from { transform: skewY(-5deg); } to { transform: skewY(6deg) scaleX(.94); } }
 @keyframes cruzar { from { transform: translateX(-110%); } to { transform: translateX(100vw); } }
-@keyframes bache { to { transform: translateY(-4px); } }
+@keyframes bache { to { transform: translateY(-8px); } }
 @keyframes rodar { to { transform: rotate(360deg); } }
 .globo { position: absolute; left: calc(100% + 6px); top: 12px; padding: 4px 12px; background: var(--blanco); font: 700 1rem/1.3 var(--titular), sans-serif; white-space: nowrap; transform: scale(0); transform-origin: 0 100%; transition: transform .25s var(--salida); }
 .micro:hover .globo { transform: none; }

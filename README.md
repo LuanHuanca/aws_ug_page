@@ -25,6 +25,8 @@ NEXT_PUBLIC_SITE_URL=https://tu-dominio npm run build      # genera /out
 
 ## Imágenes
 
+`public/img/micro.webp` es el dibujo del micro aportado por el grupo, sin fondo; `componentes/Micro.tsx` le añade la bandera y hace girar los aros.
+
 Los afiches de encuentros vienen del Meetup del grupo. Las ilustraciones son originales y se regeneran con `npm run imagenes`:
 
 - `herramientas/generar-montana.mjs` descarga la elevación real del Illimani (Terrain Tiles, Registry of Open Data on AWS) y produce el relieve y la cuadrícula del cierre.
