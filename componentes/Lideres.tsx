@@ -29,9 +29,8 @@ export const Lideres = () => (
       </div>
       <ul>{LIDERES.map((p, i) => (
         <li key={p.id} style={{ "--tono": TONOS[i % TONOS.length] } as React.CSSProperties}>
-          <div className="lider-foto"><svg viewBox="0 0 100 100" aria-hidden="true"><path d={SIMBOLOS[FONDOS[i % FONDOS.length]]} fillRule="evenodd" /></svg><img src={`/img/retratos/${p.id}.webp`} alt={`Foto de ${p.nombre}`} width={440} height={440} loading="lazy" decoding="async" /></div>
+          <div className="lider-foto"><span>Líder {String(i + 1).padStart(2, "0")}</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d={SIMBOLOS[FONDOS[i % FONDOS.length]]} fillRule="evenodd" /></svg><img src={`/img/retratos/${p.id}.webp`} alt={`Foto de ${p.nombre}`} width={440} height={440} loading="lazy" decoding="async" /></div>
           <div className="lider-texto">
-            <small>Líder {String(i + 1).padStart(2, "0")}</small>
             <h3>{p.nombre}</h3>
             <p>{p.corto ?? p.cargo}</p>
           </div>
