@@ -180,7 +180,7 @@ h3 { font-size: clamp(1.375rem, 1.9vw, 1.75rem); line-height: 1.12; letter-spaci
 @keyframes lideres-viaje { from { transform: translate(0, 92px); opacity: 0; } 6%, 94% { opacity: 1; } to { transform: translate(796px, 32px); opacity: 0; } }
 .lideres .ancho > ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px; margin-top: 32px; padding: 0 10px 10px 0; }
 .lideres .ancho > ul > li { position: relative; display: flex; flex-direction: column; background: var(--negro); border: 2px solid var(--blanco); box-shadow: 10px 10px 0 var(--tono); transition: transform .35s var(--salida), box-shadow .35s var(--salida); }
-.lider-foto { position: relative; border-bottom: 2px solid var(--blanco); background: var(--tono); overflow: hidden; } .lider-foto img { width: 100%; height: auto; }
+.lider-foto { position: relative; display: grid; place-items: center; padding: 40px 0 18px; border-bottom: 2px solid var(--blanco); background: var(--tono); overflow: hidden; } .lider-foto img { position: relative; width: 168px; height: 168px; border: 4px solid var(--blanco); border-radius: 50%; object-fit: cover; } .lider-foto svg { position: absolute; top: -6%; right: -16%; width: 78%; fill: var(--blanco); opacity: .28; }
 .lider-foto span { position: absolute; top: 0; left: 0; padding: 7px 11px; background: var(--negro); color: var(--tono); font: 700 .8125rem/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
 .lider-texto { flex: 1; padding: 16px 16px 18px; } .lider-texto h3 { font-size: 1.4375rem; }
 .lider-texto p { margin-top: 8px; font: 500 .8125rem/1.4 var(--mono); text-transform: uppercase; }

@@ -3,6 +3,7 @@ import { LIDERES } from "@/datos/personas";
 import { COLORES, SIMBOLOS, type Simbolo } from "@/datos/simbolos";
 
 const TONOS = [COLORES.naranja, COLORES.amarillo, COLORES.rosa, "#6fdc00", "#2b83ff"];
+const FONDOS: Simbolo[] = ["cabina", "chakana", "montana", "marraqueta", "rombo"];
 const CUADROS: [x: number, y: number, color: string, simbolo?: Simbolo][] = [
   [400, 44, COLORES.naranja], [444, 0, COLORES.naranja, "chakana"], [488, 44, COLORES.amarillo, "marraqueta"], [532, 0, COLORES.rosa, "montana"],
   [576, 44, "#6fdc00", "cabina"], [620, 0, COLORES.verde], [620, 44, COLORES.verde], [664, 88, "#5b9bff", "nube"], [708, 44, "#5b9bff"], [752, 0, "#5b9bff", "rombo"],
@@ -28,7 +29,7 @@ export const Lideres = () => (
       </div>
       <ul>{LIDERES.map((p, i) => (
         <li key={p.id} style={{ "--tono": TONOS[i % TONOS.length] } as React.CSSProperties}>
-          <div className="lider-foto"><span>Líder {String(i + 1).padStart(2, "0")}</span><img src={`/img/lideres/${p.id}.webp`} alt={`Foto de ${p.nombre}`} width={580} height={504} loading="lazy" decoding="async" /></div>
+          <div className="lider-foto"><span>Líder {String(i + 1).padStart(2, "0")}</span><svg viewBox="0 0 100 100" aria-hidden="true"><path d={SIMBOLOS[FONDOS[i % FONDOS.length]]} fillRule="evenodd" /></svg><img src={`/img/retratos/${p.id}.webp`} alt={`Foto de ${p.nombre}`} width={440} height={440} loading="lazy" decoding="async" /></div>
           <div className="lider-texto">
             <h3>{p.nombre}</h3>
             <p>{p.corto ?? p.cargo}</p>

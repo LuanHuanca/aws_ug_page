@@ -1,5 +1,5 @@
 // Líderes (se muestran en el inicio) y speakers (en /speakers/). Nombres, cargos y charlas: tal como el grupo los anunció en Meetup (consultado el 30 de diciembre de 2026).
-// Líderes: la foto va en public/img/lideres/<id>.webp (580 × 504); «corto» es el cargo de la tarjeta y «redes» añade los botones (solo direcciones confirmadas).
+// Líderes: la foto va en public/img/retratos/<id>.webp (cuadrada, hasta 440 px; foto real, sin retoques, de su perfil o de un afiche de Meetup); «corto» es el cargo de la tarjeta y «redes» añade los botones (solo direcciones confirmadas).
 // Speakers: public/img/personas/<id>.webp (256 × 256). Sin foto, la tarjeta muestra un símbolo de la marca.
 export type Persona = { id: string; nombre: string; cargo?: string; corto?: string; texto?: string; redes?: { linkedin?: string; github?: string }; sinFoto?: true; charlas: [titulo: string, encuentro: string][] };
 
