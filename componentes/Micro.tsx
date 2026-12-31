@@ -6,7 +6,7 @@ const FRANJA: [Simbolo, Color][] = [["rombo", "rosa"], ["chakana", "amarillo"], 
 function Rueda({ x }: { x: number }) {
   return (
     <g transform={`translate(${x} 292)`}>
-      <circle r="45" fill="#15131c" /><g className="rueda"><circle r="26" fill="#dfe4f2" /><circle r="11" fill="#e5322d" />{[0, 60, 120, 180, 240, 300].map((a) => <circle key={a} r="3.4" cx={18 * Math.cos((a * Math.PI) / 180)} cy={18 * Math.sin((a * Math.PI) / 180)} fill="#15131c" />)}</g>
+      <circle r="45" fill="#15131c" /><g className="rueda"><circle r="26" fill="#dfe4f2" /><circle r="11" fill="#1f7ae0" />{[0, 60, 120, 180, 240, 300].map((a) => <circle key={a} r="3.4" cx={18 * Math.cos((a * Math.PI) / 180)} cy={18 * Math.sin((a * Math.PI) / 180)} fill="#15131c" />)}</g>
     </g>
   );
 }
@@ -20,9 +20,9 @@ function DibujoMicro() {
         <path d="M150 48V66M480 48V66" stroke="#0b0b0d" strokeWidth="6" /><rect x="132" y="2" width="372" height="52" rx="6" fill="#0b0b0d" /><text x="318" y="42" textAnchor="middle" fill="#ffc61a" fontSize="38" fontWeight="700" textLength="340" lengthAdjust="spacingAndGlyphs">CAMINO A LA NUBE</text>
         {/* cuerpo */}
         <path d="M40 98a34 34 0 0 1 34-34H536q22 0 30 20L596 168H690q42 0 50 38l8 44v34H30V130Z" fill="#1f7ae0" />
-        <path d="M40 98a34 34 0 0 1 34-34H536q22 0 30 20L584 134H36Z" fill="#fff" />
-        <path d="M596 168H690q42 0 50 38l1 6H606Z" fill="#4b9bf5" />
-        <path d="M30 240H746l2 14V262H30Z" fill="#e5322d" />
+        <path d="M40 98a34 34 0 0 1 34-34H536q22 0 30 20L584 134H36Z" fill="#3d92f2" />
+        <path d="M596 168H690q42 0 50 38l1 6H606Z" fill="#3d92f2" />
+        <path d="M30 240H746l2 14V262H30Z" fill="#1459b0" />
         {/* ventanas con pasajeros */}
         {GENTE.map(([piel, pelo, tipo], i) => { const x = 62 + i * 84; return (
           <g key={i}>
@@ -42,6 +42,9 @@ function DibujoMicro() {
         <rect x="488" y="168" width="70" height="104" rx="7" fill="#1766c4" /><rect x="498" y="178" width="50" height="44" rx="5" fill="#17233f" />
         {/* faja de aguayo */}
         {FRANJA.map(([s, c], i) => <g key={i} transform={`translate(${46 + i * 33} 180)`}><rect width="33" height="33" fill={COLORES[c]} /><path d={SIMBOLOS[s]} transform="translate(4.500 4.500) scale(.24)" fill="#0b0b0d" fillRule="evenodd" /></g>)}
+        {/* bandera de Bolivia en la trompa: ondea hacia atrás */}
+        <path d="M722 182V48" stroke="#0b0b0d" strokeWidth="6" strokeLinecap="round" />
+        <g className="bandera"><path d="M720 52q-26-12-50 0t-50 0V74q26 12 50 0t50 0Z" fill="#d52b1e" /><path d="M720 74q-26-12-50 0t-50 0V96q26 12 50 0t50 0Z" fill="#f9e300" /><path d="M720 96q-26-12-50 0t-50 0V118q26 12 50 0t50 0Z" fill="#007934" /><path d="M720 52q-26-12-50 0t-50 0V118q26 12 50 0t50 0Z" fill="none" stroke="#0b0b0d" strokeWidth="3" /></g>
         {/* trompa */}
         <path d="M628 186H706M624 200H716M622 214H722" stroke="#1766c4" strokeWidth="6" strokeLinecap="round" />
         <circle cx="728" cy="226" r="15" fill="#fff3b8" stroke="#dfe4f2" strokeWidth="6" /><rect x="700" y="262" width="66" height="16" rx="8" fill="#dfe4f2" /><rect x="14" y="262" width="60" height="16" rx="8" fill="#dfe4f2" />
